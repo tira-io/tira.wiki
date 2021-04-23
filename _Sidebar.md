@@ -4,7 +4,7 @@
 
 [Deploying TIRA](./)
 
-[Deploying the Frontend](./)
+[Deploying the Frontend](Deploying-the-Frontend)
 
 ## Usage
 
