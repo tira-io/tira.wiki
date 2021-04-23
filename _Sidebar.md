@@ -2,15 +2,17 @@
 
 ## Tutorial
 
-[Installing TIRA](./)
+[Deploying TIRA](./)
 
-[Customizing the Frontend](./)
+[Deploying the Frontend](./)
 
 ## Usage
 
 [Organizing Tasks](./)
 
-[Maintenance](maintenance)
+[TIRA Maintenance](maintenance)
+
+[Frontend Maintenance](frontend-maintenance)
 
 ## Additional Information
 
