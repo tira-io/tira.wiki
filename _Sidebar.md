@@ -1,6 +1,6 @@
 [Home](./)
 
-## Tutorial
+## Installation
 
 [Deploying TIRA](./)
 
