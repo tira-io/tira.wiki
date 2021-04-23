@@ -12,7 +12,7 @@
 
 [TIRA Maintenance](TIRA-maintenance)
 
-[Frontend Maintenance](frontend-maintenance)
+[Frontend Maintenance](Frontend-maintenance)
 
 ## Additional Information
 
