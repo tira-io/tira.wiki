@@ -10,7 +10,7 @@
 
 [Organizing Tasks](./)
 
-[TIRA Maintenance](maintenance)
+[TIRA Maintenance](TIRA-maintenance)
 
 [Frontend Maintenance](frontend-maintenance)
 
