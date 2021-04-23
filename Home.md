@@ -1,1 +1,1 @@
-# TIRA Integrated Research Architecture
+<h1><p><img src="https://github.com/tira-io/tira/blob/master/tira-application/src/tira/static/tira/img/logo-tira-40x40-transparent.png" style="vertical-align:bottom"> TIRA Integrated Research Architecture </p></h1>
