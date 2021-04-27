@@ -2,9 +2,9 @@
 
 ## Installation
 
-[Installing the Backend](Deploying-the-Backend)
+[Deploying the Backend](Deploying-the-Backend)
 
-[Installing the Frontend](Deploying-the-Frontend)
+[Deploying the Frontend](Deploying-the-Frontend)
 
 ## Backend
 
