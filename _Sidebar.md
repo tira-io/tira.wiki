@@ -2,13 +2,11 @@
 
 ## Installation
 
-[Deploying the Backend](Deploying-the-Backend)
+[Backend](Deploying-the-Backend)
 
-[Deploying the Frontend](Deploying-the-Frontend)
+[Frontend](Deploying-the-Frontend)
 
 ## Backend
-
-[Organizing Tasks](Organizing-Tasks)
 
 [TIRA Administration](TIRA-Administration)
 
@@ -21,6 +19,8 @@
 [Frontend Maintenance](Frontend-maintenance)
 
 ## Additional Information
+
+[Organizing Tasks](Organizing-Tasks)
 
 [FAQ](./)
 
