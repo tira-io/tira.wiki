@@ -10,7 +10,7 @@
 
 [Organizing Tasks](Organizing-Tasks)
 
-[TIRA Administration] (TIRA-Administration)
+[TIRA Administration](TIRA-Administration)
 
 [TIRA Maintenance](TIRA-Maintenance)
 
