@@ -16,7 +16,7 @@
 
 [TIRA Development](TIRA-Development)
 
-## Backend
+## Frontend
 
 [Frontend Maintenance](Frontend-maintenance)
 
