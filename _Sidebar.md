@@ -8,7 +8,7 @@
 
 ## Usage
 
-[Organizing Tasks](./)
+[Organizing Tasks](Organizing-Tasks)
 
 [TIRA Maintenance](TIRA-maintenance)
 
