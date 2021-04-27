@@ -2,7 +2,7 @@
 
 ## Installation
 
-[Deploying TIRA](./)
+[Deploying TIRA](Deploying-Tira)
 
 [Deploying the Frontend](Deploying-the-Frontend)
 
