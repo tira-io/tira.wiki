@@ -22,6 +22,8 @@
 
 [Organizing Tasks](Organizing-Tasks)
 
+[Creating VM Guests](Creating-VMs)
+
 [FAQ](./)
 
 [Troubleshooting](./)
