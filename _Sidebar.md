@@ -1,10 +1,16 @@
 [Home](./)
 
-## Installation
+## Deployment
 
-[Backend](Deploying-the-Backend)
+[Host](Deploying-the-Backend)
 
-[Frontend](Deploying-the-Frontend)
+[Model](Deploying-the-Frontend)
+
+[Web](Deploying-the-Frontend)
+
+[Application](Deploying-the-Frontend)
+
+[Protocol](Deploying-the-Frontend)
 
 ## Backend
 
