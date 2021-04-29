@@ -1,5 +1,9 @@
 [Home](./)
 
+[FAQ](./)
+
+[Forums](https://www.tira.io/categories)
+
 ## Deploy
 
 [Host](Deploying-the-Backend)
@@ -12,26 +16,20 @@
 
 [Protocol](Deploying-the-Frontend)
 
-## Organize a Task
-
-[TIRA Administration](TIRA-Administration)
-
-[TIRA Maintenance](TIRA-Maintenance)
-
 [TIRA Development](TIRA-Development)
 
-## Maintain the System
-
-[Frontend Maintenance](Frontend-maintenance)
-
-## Additional Information
+## Organize a Task
 
 [Organizing Tasks](Organizing-Tasks)
 
 [Creating VM Guests](Creating-VMs)
 
-[FAQ](./)
+## Maintain the System
+
+[Frontend Maintenance](Frontend-maintenance)
+
+[TIRA Administration](TIRA-Administration)
+
+[TIRA Maintenance](TIRA-Maintenance)
 
 [Troubleshooting](./)
-
-[Forums](https://www.tira.io/categories)
