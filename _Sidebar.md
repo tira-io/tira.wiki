@@ -1,6 +1,6 @@
 [Home](./)
 
-## Deployment
+## Deploy
 
 [Host](Deploying-the-Backend)
 
@@ -12,7 +12,7 @@
 
 [Protocol](Deploying-the-Frontend)
 
-## Backend
+## Organize a Task
 
 [TIRA Administration](TIRA-Administration)
 
@@ -20,7 +20,7 @@
 
 [TIRA Development](TIRA-Development)
 
-## Frontend
+## Maintain the System
 
 [Frontend Maintenance](Frontend-maintenance)
 
