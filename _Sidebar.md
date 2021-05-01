@@ -16,7 +16,6 @@
 
 [Protocol](Deploying-the-Frontend)
 
-[TIRA Development](TIRA-Development)
 
 ## Organize a Task
 
@@ -32,4 +31,6 @@
 
 [TIRA Maintenance](TIRA-Maintenance)
 
-[Troubleshooting](./)
+[TIRA Development](TIRA-Development)
+
+[Troubleshooting](Troubleshooting)
