@@ -4,7 +4,7 @@
 
 [Forums](https://www.tira.io/categories)
 
-## Deploy
+## Deployment
 
 [Host](Deploying-the-Backend)
 
@@ -17,13 +17,13 @@
 [Protocol](Deploying-the-Frontend)
 
 
-## Organize a Task
+## Task Organization
 
 [Organizing Tasks](Organizing-Tasks)
 
 [Creating VM Guests](Creating-VMs)
 
-## Maintain the System
+## System Maintenance
 
 [Frontend Maintenance](Frontend-maintenance)
 
