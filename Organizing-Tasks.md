@@ -7,7 +7,7 @@ Create your login at [https://www.tira.io/](https://www.tira.io/) and ask an adm
 ### Create a user == create a virtual machine
 
 
-Please ensure that you have a local installation of tira with a working k8s integration on your machine (please follow [the instructions](#local-installation-of-the-tira-command) to set it up on your machine). I.e. all `tira k8s` commands are assumed to be executed from your own machine.
+Please ensure that you have a local installation of tira with a working k8s integration on your machine (please follow [the instructions](#local-installation-of-the-tira-command-on-your-machine) to set it up on your machine). I.e. all `tira k8s` commands are assumed to be executed from your own machine.
 
 Get the **ovaName** of the virtual machine base image you want to use from the list of available images: <code>tira k8s tira vm-create -l</code>.
 
