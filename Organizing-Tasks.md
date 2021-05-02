@@ -13,7 +13,7 @@ Get the **ovaName** of the virtual machine base image you want to use from the l
 
 Please install new VMs only on `dockerized_tira_hosts` ([See here](https://git.webis.de/code-generic/code-saltstack/-/blob/master/src/srv/salt/pillars/tira.sls)).
 
-Run <code>tira k8s tira vm-create -r **server** **ovaName** **userId**</code>. Where **server** is where the machine should be run (e.g., *betaweb001*; **Attention:** [a VM can not run on the same host as the tira-web-frontend, i.e. do not create vms on betaweb127](https://github.com/tira-io/tira9-client-web/issues/5)) and **userId** has to be unique (the script will tell you in case it is not unique). You can then get the credentials of the user from <code>tira/model/users/users.prototext</code>. The <code>vm-create</code>-script also prints the login-commands to standard out.
+Run <code>tira k8s tira vm-create -r **server** **ovaName** **userId**</code>. Where **server** is where the machine should be run (e.g., *betaweb001*; **Attention:** a VM can not run on the same host as the tira-web-frontend, i.e. do not create vms on betaweb127 and **userId** has to be unique (the script will tell you in case it is not unique). You can then get the credentials of the user from <code>tira/model/users/users.prototext</code>. The <code>vm-create</code>-script also prints the login-commands to standard out.
 
 Note: it seems like Windows 7 has a maximum user account name length of 20 characters.
 
