@@ -77,7 +77,7 @@ Note: it seems like Windows 7 has a maximum user account name length of 20 chara
   - Prometheus says there are errors in <code>vboxmanage list vms --long</code>
       - Perform maintenance: "Removal of inaccessible VMs"
 
-### Local installation of the tira command
+### Local installation of the tira command on your machine
 
 - Navigate to `/usr/local/share/`
 - Clone the tira repository: `git clone git@github.com:tira-io/tira.git`
