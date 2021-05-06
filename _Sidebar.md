@@ -12,6 +12,8 @@
 
 [Web](Deploying-the-Web-Module)
 
+[Discourse](Deploying-the-Disraptor-wrapper
+
 [Application](Deploying-the-Application-Module)
 
 [Protocol](Deploying-the-Protocol-Module)
