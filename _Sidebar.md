@@ -10,11 +10,11 @@
 
 [Model](Deploying-the-Frontend)
 
-[Web](Deploying-the-Frontend)
+[Web](Deploying-the-Web-Module)
 
-[Application](Deploying-the-Frontend)
+[Application](Deploying-the-Application-Module)
 
-[Protocol](Deploying-the-Frontend)
+[Protocol](Deploying-the-Protocol-Module)
 
 
 ## Task Organization
