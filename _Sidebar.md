@@ -23,7 +23,7 @@
 
 [Organizing Tasks](Organizing-Tasks)
 
-[Creating VM Guests](Creating-VMs)
+[Creating VM Templates](Creating-VMs)
 
 ## System Maintenance
 
