@@ -1,13 +1,10 @@
-All machines have the TIRA directory structure mounted at <code>/mnt/ceph/tira</code>.
+Note: You need a local tira command with k8s integration to run `tira k8s` (see [the instructions](#local-installation-of-the-tira-command-on-your-machine)).
 
 ### Create a user for yourself
 Create your login at [https://www.tira.io/](https://www.tira.io/) and ask an admin to give you access to the [tira_reviewer](https://www.tira.io/g/tira_reviewer) group.
 
 
-### Create a user == create a virtual machine
-
-
-Please ensure that you have a local installation of tira with a working k8s integration on your machine (please follow [the instructions](#local-installation-of-the-tira-command-on-your-machine) to set it up on your machine). I.e. all `tira k8s` commands are assumed to be executed from your own machine.
+### Create a virtual machine
 
 Get the **ovaName** of the virtual machine base image you want to use from the list of available images: <code>tira k8s tira vm-create -l</code>.
 
@@ -16,7 +13,7 @@ Please install new VMs only on `dockerized_tira_hosts` ([See here](https://git.w
 Run <code>tira k8s tira vm-create -r **server** **ovaName** **userId**</code>. Where **server** is where the machine should be run (e.g., *betaweb001*; **Attention:** a VM can not run on the same host as the tira-web-frontend, i.e. do not create vms on betaweb127 and **userId** has to be unique (the script will tell you in case it is not unique). You can then get the credentials of the user from <code>tira/model/users/users.prototext</code>. The <code>vm-create</code>-script also prints the login-commands to standard out.
 
 Note: it seems like Windows 7 has a maximum user account name length of 20 characters.
-
+Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira</code>`
 
 ### Add a dataset
   1. Put the instances data into <code>tira/data/datasets/**type**-datasets/**taskId**/**datasetId**</code> and the ground-truth into <code>tira/data/datasets/**type**-datasets-truth/**taskId**/**datasetId**</code>, where
