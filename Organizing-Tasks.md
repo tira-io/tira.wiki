@@ -1,19 +1,19 @@
-Note: You need a local tira command with k8s integration to run `tira k8s` (see [the instructions](#local-installation-of-the-tira-command-on-your-machine)).
-
-### Create a user for yourself
-Create your login at [https://www.tira.io/](https://www.tira.io/) and ask an admin to give you access to the [tira_reviewer](https://www.tira.io/g/tira_reviewer) group.
+### Get a reviewer account
+ - Create an account at [https://www.tira.io/](https://www.tira.io/) and ask an admin to add you to the [tira_reviewer](https://www.tira.io/g/tira_reviewer) group.
 
 
-### Create a virtual machine
+### Create a virtual machine (for a user)
+  1. Run <code>tira k8s tira vm-create -r **server** **ovaName** **userId**</code>
+      - **ovaName** must be chosen from the list of available images: `tira k8s tira vm-create -l`.
+      - **server** is where the machine should run (e.g., *betaweb001*; **Attention:** a VM can not run on the same host as the tira-web-frontend, i.e. do not create vms on betaweb127 and 
+      - **userId** is the internal name of the VM. This must be unique. 
 
-Get the **ovaName** of the virtual machine base image you want to use from the list of available images: <code>tira k8s tira vm-create -l</code>.
+ - Note: You need a local tira command with k8s integration to run `tira k8s` (see [the instructions](#local-installation-of-the-tira-command-on-your-machine)).
+ - Note: `tira vm-create` provides you with an invite link for new users to TIRA. If the user already has an account on tira.io, add this user to the group <code>www.tira.io/g/tira_vm_**useruserId**</code>
+ - Note: Windows 7 has a maximum user account name length of 20 characters. The Windows .ova is deprecated.
+ - Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira`
+ - Note: Only create new VMs on `dockerized_tira_hosts` ([See here](https://git.webis.de/code-generic/code-saltstack/-/blob/master/src/srv/salt/pillars/tira.sls)).
 
-Please install new VMs only on `dockerized_tira_hosts` ([See here](https://git.webis.de/code-generic/code-saltstack/-/blob/master/src/srv/salt/pillars/tira.sls)).
-
-Run <code>tira k8s tira vm-create -r **server** **ovaName** **userId**</code>. Where **server** is where the machine should be run (e.g., *betaweb001*; **Attention:** a VM can not run on the same host as the tira-web-frontend, i.e. do not create vms on betaweb127 and **userId** has to be unique (the script will tell you in case it is not unique). You can then get the credentials of the user from <code>tira/model/users/users.prototext</code>. The <code>vm-create</code>-script also prints the login-commands to standard out.
-
-Note: it seems like Windows 7 has a maximum user account name length of 20 characters.
-Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira</code>`
 
 ### Add a dataset
   1. Put the instances data into <code>tira/data/datasets/**type**-datasets/**taskId**/**datasetId**</code> and the ground-truth into <code>tira/data/datasets/**type**-datasets-truth/**taskId**/**datasetId**</code>, where
@@ -30,17 +30,19 @@ Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira</code
 
 ### Set up the evaluation machine (aka master)
   1. Create the virtual machine using <code>tira vm-create</code>. The name should end with *-master*.
-  2. Give the virtual machine access to all test and truth directories:
+  2. Connect to the TIRA host container: `docker exec -ti $(docker ps|grep 'tira-io/tira-host'|awk '{print $1}') bash`
+  3. Give the virtual machine access to all test and truth directories:
      <code>VBoxManage sharedfolder add **virtualMachineId** --name **typeDirectory** --hostpath /mnt/nfs/tira/data/datasets/**typeDirectory**/ --readonly --automount</code>
      Where you need to run it three times with **typeDirectory** being test-datasets, test-datasets-truth, and training-datasets-truth, respectively.
-  3. Create a file <code>tira/model/tasks/**taskId**.prototext</code>
+  4. Create a file <code>tira/model/tasks/**taskId**.prototext</code>
       - Copy it from another task
       - Change the **taskId**
       - Change the **virtualMachineId** to the name you used in 1.
       - Add **trainingDataset**s and **testDataset**s, if they already exist
       - Give it a **taskName** and **taskDescription** to display on the web page, and a **web** link to use as the task page
       - Use the **hostId** of the panel in which the task should appear on <a href="https://www.tira.io/tasks/">the tasks page</a>
-  4. Add an evaluation script (up next)
+  5. Give yourself permission to the VM on tira.io (if you followed [the instructions](#get-a-reviewer-account))
+  6. Add an evaluation script (up next)
 
 
 ### Add an evaluation script
@@ -51,6 +53,14 @@ Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira</code
       - **workingDirectory** should be "" (aka user home)
       - **measures** are the column headers for the result table (comma-separated)
       - **measureKeys** are the keys used by your evaluation script
+
+
+### Local installation of the tira command on your machine
+
+- Navigate to `/usr/local/share/`
+- Clone the tira repository: `git clone git@github.com:tira-io/tira.git`
+- Add the tira cmd to your PATH: `ln -s /usr/local/share/tira/tira-host/src/tira_scripts/tira.sh /usr/local/bin/tira`
+- Test your local installation: The execution of `tira k8s hostname -s` should print the name of the pod to the console (something like `tira-bg-web-client-7c76f8bb8f-dmfwv`).
 
 
 ### Troubleshooting
@@ -73,10 +83,3 @@ Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira</code
       - Then maybe it is needed to restart the VM
   - Prometheus says there are errors in <code>vboxmanage list vms --long</code>
       - Perform maintenance: "Removal of inaccessible VMs"
-
-### Local installation of the tira command on your machine
-
-- Navigate to `/usr/local/share/`
-- Clone the tira repository: `git clone git@github.com:tira-io/tira.git`
-- Add the tira cmd to your PATH: `ln -s /usr/local/share/tira/tira-host/src/tira_scripts/tira.sh /usr/local/bin/tira`
-- Test your local installation: The execution of `tira k8s hostname -s` should print the name of the pod to the console (something like `tira-bg-web-client-7c76f8bb8f-dmfwv`).
