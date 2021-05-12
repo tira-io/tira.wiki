@@ -9,7 +9,7 @@
       - **userId** is the internal name of the VM. This must be unique. 
 
  - Note: You need a local tira command with k8s integration to run `tira k8s` (see [the instructions](#local-installation-of-the-tira-command-on-your-machine)).
- - Note: `tira vm-create` provides you with an invite link for new users to TIRA. If the user already has an account on tira.io, add this user to the group <code>www.tira.io/g/tira_vm_**useruserId**</code>
+ - Note: `tira vm-create` provides you with an invite link for new users to TIRA. If the user already has an account on tira.io, add this user to the group <code>www.tira.io/g/tira_vm_**userId**</code>
  - Note: Windows 7 has a maximum user account name length of 20 characters. The Windows .ova is deprecated.
  - Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira`
  - Note: Only create new VMs on `dockerized_tira_hosts` ([See here](https://git.webis.de/code-generic/code-saltstack/-/blob/master/src/srv/salt/pillars/tira.sls)).
