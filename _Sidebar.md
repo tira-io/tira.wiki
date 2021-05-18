@@ -2,7 +2,9 @@
 
 [FAQ](./)
 
-[Forums](https://www.tira.io/categories)
+[User Forums](https://www.tira.io/categories)
+
+[User Docs](https://www.tira.io/docs)
 
 ## Deployment
 
