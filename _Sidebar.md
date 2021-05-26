@@ -10,7 +10,7 @@
 
 [Host](Deploying-the-Backend)
 
-[Model](Deploying-the-Frontend)
+[Model](Deploying-the-Model)
 
 [Web](Deploying-the-Web-Module)
 
