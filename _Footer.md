@@ -1,1 +1,1 @@
-This is a test footer. [webis](https://webis.de)
+Documentation for the [TIRA Shared Task Platform](https://www.tira.io/)
