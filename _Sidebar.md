@@ -1,6 +1,6 @@
 [Home](./)
 
-[FAQ](./)
+[FAQ](FAQ)
 
 [User Forums](https://www.tira.io/categories)
 
