@@ -29,7 +29,7 @@
 
 ## System Maintenance
 
-[Discourse Maintenance](Frontend-maintenance)
+[Discourse Maintenance](Frontend-Maintenance)
 
 [TIRA Administration](TIRA-Administration)
 
