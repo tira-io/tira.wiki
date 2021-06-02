@@ -1,1 +1,1 @@
-Documentation for the [TIRA Shared Task Platform](https://www.tira.io/)
+Documentation for the [TIRA](https://www.tira.io/) Shared Task Platform
