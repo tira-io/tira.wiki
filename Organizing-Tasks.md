@@ -1,3 +1,41 @@
+### Modifying virtual machines
+  - Login to the machine where the VM exists (ssh tira@betawebXYZ)
+  - Locate the complete **vmName** from <code>tira/model/users/**users**.prototext</code> 
+  - RAM
+      - On dockerized tira hosts: enter the docker container (e.g.: <code>docker exec -ti $(docker ps|grep 'tira-io/tira-host'|awk '{print $1}') bash</code>)
+      - <code>tira vm-shutdown **userId**</code>
+      - <code>VBoxManage modifyvm **vmName** --memory **MBs**</code>
+      - <code>tira vm-start **userId**</code>
+  
+  - CPUs
+      - On dockerized tira hosts: enter the docker container (e.g.: <code>docker exec -ti $(docker ps|grep 'tira-io/tira-host'|awk '{print $1}') bash</code>)
+      - <code>tira vm-shutdown **userId**</code>
+      - <code>VBoxManage modifyvm **vmName** --cpus **number**</code>
+      - <code>tira vm-start **userId**</code>
+
+  - HDD space (read/write from VM, is sandboxed along with VM)
+      - On dockerized tira hosts: enter the docker container (e.g.: <code>docker exec -ti $(docker ps|grep 'tira-io/tira-host'|awk '{print $1}') bash</code>)
+      - <code>cd /home/tira/VirtualBox\ VMs/**virtualMachineId**</code>
+      - <code>tira vm-stop $(basename "$PWD")</code>
+      - <code>VBoxManage createhd --filename data.vmdk --format VMDK --size **MBs**</code>
+      - <code>VBoxManage storageattach $(basename "$PWD") --storagectl "SATA" --port 1 --type hdd --medium data.vmdk</code> (if "SATA" does not work, try "SATA Controller" or "SATAController")
+      - <code>tira vm-start $(basename "$PWD")</code>
+      - <code>tira vm-ssh $(basename "$PWD")</code>
+      - Use <code>fdisk -l</code> to check that the new partition is indeed "/dev/sdb". Adjust below instructions otherwise.
+      - <code>sudo parted -s -a optimal /dev/sdb mklabel gpt -- mkpart primary ext4 1 -1</code>
+      - <code>sudo mkfs -t ext4 /dev/sdb1</code>
+      - <code>sudo mkdir /mnt/data</code>
+      - <code>sudo nano /etc/fstab</code> and add <code>/dev/sdb1 /mnt/data ext4 defaults 0 2</code>
+      - <code>sudo mount /dev/sdb1</code>
+
+  - HDD space (read-only from VM, is not sandboxed)
+      - See [https://git.webis.de/code-generic/code-saltstack/blob/master/src/srv/salt/pillars/tira-sftp-users.sls]
+      - Follow the instructions there; then
+      - <code>tira vm-shutdown **userId**</code>
+      - <code>VBoxManage sharedfolder add **virtualMachineId** --name data --hostpath /home/**userId**/data --readonly --automount</code>
+      - <code>tira vm-start **userId**</code>
+      - Note that this allows connections by SFTP, but not by SSH (as the home directory is not writable)
+
 ### Get a reviewer account
  - Create an account at [https://www.tira.io/](https://www.tira.io/) and ask an admin to add you to the [tira_reviewer](https://www.tira.io/g/tira_reviewer) group.
 
