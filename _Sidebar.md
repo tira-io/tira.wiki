@@ -1,7 +1,5 @@
 [Home](./)
 
-[FAQ](FAQ)
-
 [User Forums](https://www.tira.io/categories)
 
 [User Docs](https://www.tira.io/docs)
@@ -10,7 +8,7 @@
 
 [Host](Deploying-the-Backend)
 
-[Model](Deploying-the-Model)
+<!--[Model](Deploying-the-Model)-->
 
 [Web](Deploying-the-Web-Module)
 
@@ -18,7 +16,7 @@
 
 [Application](Deploying-the-Application-Module)
 
-[Protocol](Deploying-the-Protocol-Module)
+<!--[Protocol](Deploying-the-Protocol-Module)-->
 
 
 ## Task Organization
@@ -31,10 +29,10 @@
 
 [Discourse Maintenance](Frontend-Maintenance)
 
-[TIRA Administration](TIRA-Administration)
+[Webis Deployment](TIRA-Administration)
 
 [TIRA Maintenance](TIRA-Maintenance)
 
 [TIRA Development](TIRA-Development)
 
-[Troubleshooting](Troubleshooting)
+<!--[Troubleshooting](Troubleshooting)-->
