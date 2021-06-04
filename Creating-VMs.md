@@ -1,8 +1,8 @@
-### Ubuntu (19.10)
+### Ubuntu 20.04 Server
 
-  1. [Download](http://www.ubuntu.com/download) the desktop and server ISO files (AMD64).
+  1. Download the [Ubuntu Server .iso file](https://releases.ubuntu.com/20.04.2/ubuntu-20.04.2-live-server-amd64.iso)
 
-  2. Install Ubuntu via iso into an new VM set up in VirtualBox
+  2. Use the downloaded .iso to create a new VM in VirtualBox
      - VM name pattern: tira-ubuntu-20-04-server-64bit
         - Default settings:
           - RAM: 4GB
@@ -16,25 +16,16 @@
           - Hostname: tira-ubuntu
 
   3. Install mandatory packages:
+
      ```bash
       ~# apt update && sudo apt-get upgrade    
-      ~# apt install openssh-server
-      ~# apt install lightdm
-      ~# dpkg-reconfigure lightdm
       ~# apt install virtualbox-guest-dkms virtualbox-guest-utils virtualbox-guest-x11
+
+<!--      ~# apt install lightdm -->
+<!--      ~# dpkg-reconfigure lightdm -->
      ```
   
-  - Ubuntu Server hardwires the network adapter's MAC address which prevents
-    cloning of virtual machines (i.e., the cloned VM will not be able to
-    initiate the default network interface during startup since its MAC
-    address changed as a result of cloning).
 
-    To foreclose this behavior, the following commands must be executed
-    in a newly installed VM to be used as TIRA template:
-    ```bash
-    ~# rm -f /etc/udev/rules.d/70-persistent-net.rules
-    ~# ln -s /dev/null /etc/udev/rules.d/75-persistent-net-generator.rules
-    ```
 
   - If a VM has been turned off via power off, it may fail to start again once
     rebooted. This is due to the fact that the Grub boot loader does not have a
@@ -46,7 +37,11 @@
     ~# update-grub
     ```
 
-  - [Install Docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+  - Install Docker:
+```bash
+ ~# curl -fsSL https://get.docker.com -o get-docker.sh
+ ~# sh get-docker.sh
+```
 
 
 ### Windows 7
