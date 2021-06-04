@@ -2,7 +2,7 @@
 
   1. Download the [Ubuntu Server .iso file](https://releases.ubuntu.com/20.04.2/ubuntu-20.04.2-live-server-amd64.iso)
 
-  2. Use the downloaded .iso to create a new virtual machine in VirtualBox and name it `tira-ubuntu-20-04-server-64bit`
+  2. Use the downloaded .iso to create a new virtual machine in VirtualBox with the following name: `tira-ubuntu-20-04-server-64bit`
         - Default settings:
           - RAM: 4GB
           - CPU: 1
