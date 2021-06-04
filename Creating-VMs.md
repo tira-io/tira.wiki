@@ -2,8 +2,7 @@
 
   1. Download the [Ubuntu Server .iso file](https://releases.ubuntu.com/20.04.2/ubuntu-20.04.2-live-server-amd64.iso)
 
-  2. Use the downloaded .iso to create a new VM in VirtualBox
-     - VM name pattern: tira-ubuntu-20-04-server-64bit
+  2. Use the downloaded .iso to create a new virtual machine in VirtualBox and name it `tira-ubuntu-20-04-server-64bit`
         - Default settings:
           - RAM: 4GB
           - CPU: 1
@@ -15,10 +14,10 @@
           - Timezone: Europe/Berlin
           - Hostname: tira-ubuntu
 
-  3. Install mandatory packages:
+  3. Install the virtualbox guest packages:
 
      ```bash
-      ~# apt update && sudo apt-get upgrade    
+      ~# apt update && apt upgrade    
       ~# apt install virtualbox-guest-dkms virtualbox-guest-utils virtualbox-guest-x11
 
 <!--      ~# apt install lightdm -->
@@ -27,9 +26,7 @@
   
 
 
-  - If a VM has been turned off via power off, it may fail to start again once
-    rebooted. This is due to the fact that the Grub boot loader does not have a
-    countdown after it failed. [Add a countdown to the boot loader](http://askubuntu.com/questions/55551/how-can-i-force-ubuntu-to-boot-on-a-stuck-boot-menu/244752#244752):
+  - [Add a countdown to the boot loader](http://askubuntu.com/questions/55551/how-can-i-force-ubuntu-to-boot-on-a-stuck-boot-menu/244752#244752):
     ```bash
     ~# nano /etc/default/grub
       GRUB_TIMEOUT=10
