@@ -3,7 +3,7 @@
   1. [Download](http://www.ubuntu.com/download) the desktop and server ISO files (AMD64).
 
   2. Install Ubuntu via iso into an new VM set up in VirtualBox
-     - VM name pattern: tira-ubuntu-14-04-1-desktop-64bit
+     - VM name pattern: tira-ubuntu-20-04-server-64bit
         - Default settings:
           - RAM: 4GB
           - CPU: 1
@@ -46,43 +46,9 @@
     ~# update-grub
     ```
 
-  - For Ubuntu 18.04 and newer: [Install Docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+  - [Install Docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
 
 
-
-### Fedora (24-1.2)
-
-  1. Download the installation image [here](https://getfedora.org/)
-  2. Follow the configuration as for [Ubuntu](#ubuntu-1910)
-  3. Enable SSH Server:
-      ```  
-      ~# sudo chkconfig sshd on
-      ```
-  4. Adjust Grub configuration:
-      ```bash
-      ~# sudo yum install nano
-      ~# sudo nano /etc/default/grub
-         GRUB_TIMEOUT=10
-         GRUB_RECORDFAIL_TIMEOUT=$GRUB_TIMEOUT
-      ~# sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-      ```
-  5. Install VirtualBox Guest Additions (the version of the installed VirtualBox)
-      ```bash
-      ~# sudo mount -r /dev/cdrom /media/cdrom
-      ~# dnf install gcc kernel-devel kernel-headers dkms make bzip2 perl
-      ~# cd /media/cdrom
-      ~# sudo ./VBoxLinuxAdditions.run
-      ```
-  6. Install VirtualBox Guest Additions:
-        ```bash
-        ~# su -c 'dnf install http://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm http://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm'
-        ~# sudo yum update
-        ~# sudo dnf install VirtualBox-guest-additions kernel-devel-$(uname -r)
-        ~# sudo akmods
-        ~# sudo systemctl restart systemd-modules-load
-        ~# sudo systemctl restart vboxservice
-        ```
-   
 ### Windows 7
 
   1. Install Windows 7 via iso into an new VM set up in VirtualBox
