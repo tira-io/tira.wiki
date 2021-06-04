@@ -1,13 +1,12 @@
 ### Ubuntu 20.04 Server
 
-  1. Download the [Ubuntu Server .iso file](https://releases.ubuntu.com/20.04.2/ubuntu-20.04.2-live-server-amd64.iso)
+  Use an [Ubuntu Server .iso file](https://releases.ubuntu.com/20.04.2/ubuntu-20.04.2-live-server-amd64.iso) to create a new virtual machine in VirtualBox with the following name: `tira-ubuntu-20-04-server-64bit`
 
-  2. Use the downloaded .iso to create a new virtual machine in VirtualBox with the following name: `tira-ubuntu-20-04-server-64bit`
-        - Default settings:
+        - Physical settings:
           - RAM: 4GB
           - CPU: 1
           - HDD: 16GB VMDK file (dynamically allocated)
-        - Ubuntu settings:
+        - OS settings:
           - User: administrator
           - Default PW: 2012.tira
           - English keyboard layout
@@ -26,7 +25,7 @@
   
 
 
-  - [Add a countdown to the boot loader](http://askubuntu.com/questions/55551/how-can-i-force-ubuntu-to-boot-on-a-stuck-boot-menu/244752#244752):
+  - Add a countdown to the boot loader ([context](http://askubuntu.com/questions/55551/how-can-i-force-ubuntu-to-boot-on-a-stuck-boot-menu/244752#244752)):
     ```bash
     ~# nano /etc/default/grub
       GRUB_TIMEOUT=10
@@ -39,6 +38,8 @@
  ~# curl -fsSL https://get.docker.com -o get-docker.sh
  ~# sh get-docker.sh
 ```
+
+***
 
 
 ### Windows 7
