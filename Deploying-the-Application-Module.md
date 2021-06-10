@@ -5,9 +5,8 @@
 Preparation:
 1. Compile the protobuf libraries or copy the precompiled ones:
 
-  `tira-protocol~$ make build` or
-
-  `cp -r  tira-protocol/build/python tira-application/src/tira-proto`
+   ```tira-protocol~$ make build` # or
+      cp -r  tira-protocol/build/python tira-application/src/tira-proto```
 
 2. Update the configuration 'tira-application/config/' to match your local setup 
 3. (optional) Create a user named `tira` with rw-permissions on `tira_root`
