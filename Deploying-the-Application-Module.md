@@ -18,7 +18,6 @@
  
    ```bash
    # NOTE: run-dev requires a tira user that can write at tira-root. 
-
    ~$ make setup  # This creates the virtual environment and prepares Django's database
    ~$ make run-dev  # This updates the config and runs the server within the venv.
    ```
