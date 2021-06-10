@@ -2,7 +2,7 @@
 
 [User Docs](https://www.tira.io/docs)
 
-## Deployment
+## Setup and Deployment
 
 [Host](Deploying-the-Backend)
 
