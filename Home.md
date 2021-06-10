@@ -1,7 +1,7 @@
 ## Welcome to TIRA's developer documentation! 
 
 Here you can learn:
-  - How to set up and contribute to the TIRA project, see the **Deployment** section
+  - How to set up and contribute to the TIRA project, see the **Setup and Deployment** section
   - How to manage a task, see the **Task Organization** section
   - How to administrate a running TIRA installation, see the **System Maintenance** section. 
 
