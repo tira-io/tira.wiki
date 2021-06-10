@@ -72,4 +72,8 @@ OR
 
 ## Kubernetes
 
-1. `make k8s-deploy-tira-application`
+1. Remove current pods and create a new pod using the :lastest image on dockerhub.
+
+   ```bash
+   ~$ make k8s-deploy-tira-application
+   ```  
