@@ -7,5 +7,5 @@ Here you can learn:
 
 If you're a **TIRA user** looking for help, check out the [user documentation](https://www.tira.io/docs).
 
-Consult the [system specification](https://docs.google.com/document/d/1Jh0tyEOpHou1YiN3P1JLOVCmqPOjY-f17_PHJI_CSn8/edit#heading=h.lzzr68jq1zsd) to get an overview/ 
+Consult the [system specification](https://docs.google.com/document/d/1Jh0tyEOpHou1YiN3P1JLOVCmqPOjY-f17_PHJI_CSn8/edit#heading=h.lzzr68jq1zsd) to get an overview.
 
