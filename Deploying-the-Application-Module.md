@@ -17,13 +17,15 @@
 ### Setup:
  
    ```bash
+   # NOTE: run-dev requires a tira user that can write at tira-root. 
+
    ~$ make setup  # This creates the virtual environment and prepares Django's database
-   ~$ make run-dev  # This updates the config and runs the server withing the venv. NOTE: This command requires a tira user. 
+   ~$ make run-dev  # This updates the config and runs the server within the venv.
    ```
 
 OR
 
-   ```bash
+   ```bash  
    ~$ make setup  # This creates the virtual environment and prepares Django's database
    ~$ cp tira-application/config/settings-dev.yml tira-application/src/config/settings-dev.yml  # Copy the config file:
    (venv) ~$ python3 src/manage.py runserver 8080  # Run the server from within the venv
