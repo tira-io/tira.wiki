@@ -63,6 +63,9 @@ Deployment of TIRA host on betaweb cluster machines is done via Salt. In general
 - importing the specific version of TIRA host image stored at `/mnt/ceph/tira/data/tira-dockerized-host-images/tira-io-tira-host-$(VERSION).tar`
 - starting tira-host container
 
+### Test betaweb deployment
+There are several dedicated machines
+
 ### Applying tira state
 
 ```bash
