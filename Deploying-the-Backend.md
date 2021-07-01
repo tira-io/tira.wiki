@@ -64,7 +64,7 @@ Deployment of TIRA host on betaweb cluster machines is done via Salt. In general
 - starting tira-host container
 
 ### Test betaweb deployment
-There are several betaweb machines dedicated to run test versions of tira-host images. The list `test_env_servers` of these test machines is specified in `code-saltstack/src/srv/salt/states/tira/tira-host-docker/init.sls`. Currently version of test image `/mnt/ceph/tira/data/tira-dockerized-host-images/tira-io-tira-host-0.0.3-dev.tar`.
+There are several betaweb machines dedicated to run test versions of tira-host images. The list `test_env_servers` of these test machines is specified in `code-saltstack/src/srv/salt/states/tira/tira-host-docker/init.sls`. Current version of test image is `/mnt/ceph/tira/data/tira-dockerized-host-images/tira-io-tira-host-0.0.3-dev.tar`.
 
 ### Applying tira state
 
