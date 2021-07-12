@@ -10,7 +10,8 @@ Make sure the machine is backed up on ceph under `/mnt/ceph/tira/backup`.
 Now delete the machine from the host by running:
 - `tira vm-delete vmname`
 
-Now backup all user metadata by running:
+#### Backing up the appliance:
+Backup all user metadata by running:
 - `./usr/lib/tira/tira-vm-info-backup.py -u username -b` and confirming when prompted.
 
 You might need to install the `rich` and `click` packages if those are not yet installed on that particular host (`pip3 install rich click`) It would be useful to add this install step to the tira saltsate.
