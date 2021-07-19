@@ -14,6 +14,13 @@
 
 3. (optional) Create a user named `tira` with rw-permissions on `tira_root`
 
+4. (optional) Setup the mock-host:
+
+   ```bash
+   # in the settings .yaml, change the `grpc_host` key to `local`
+   ~$ python3 test/grpc/test_grpc_host_server.py
+   ```
+
 ### Setup:
  
    ```bash
