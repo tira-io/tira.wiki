@@ -10,9 +10,8 @@
    ```
 
 
-1. Compile the protobuf libraries or copy the precompiled ones:
+1. Copy the (pre)compiled ones:
    ```bash
-   tira-protocol~$ make build  # or
    ~$ cp -r  tira-protocol/build/python tira-application/src/tira-proto
    ```
 
