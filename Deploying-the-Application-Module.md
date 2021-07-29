@@ -3,6 +3,11 @@
 ## Local Dev Setup
 
 ### Preparation:
+0. (optional) Install Protobuf if you want to compile the protobuf files from scratch. 
+   ```bash
+   tira-protocol~$ make setup
+   ```
+
 
 1. Compile the protobuf libraries or copy the precompiled ones:
    ```bash
