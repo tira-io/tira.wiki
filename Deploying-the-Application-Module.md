@@ -12,7 +12,7 @@
 
 1. Copy the (pre)compiled ones:
    ```bash
-   tira/~$ cp -r  tira-protocol/build/python tira-application/src/tira-proto
+   tira/~$ cp -r  tira-protocol/build/python tira-application/src/tira/proto
    ```
 
 2. Update the configuration `tira-application/config/settings-dev.yml` to match your local setup 
