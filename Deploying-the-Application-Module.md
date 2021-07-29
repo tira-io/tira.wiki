@@ -17,7 +17,7 @@
 
 2. Update the configuration `tira-application/config/settings-dev.yml` to match your local setup 
 
-3. (optional) Create a user named `tira` with rw-permissions on `tira_root`
+3. (optional) Create a user named `tira` with rw-permissions on the `tira_root` specified in the configuration above.
 
 4. (optional) Setup the mock-host:
 
