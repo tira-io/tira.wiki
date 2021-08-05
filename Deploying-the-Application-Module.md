@@ -6,12 +6,13 @@
 
 0. (optional) Install Protobuf if you want to compile the protobuf files from scratch. 
    ```bash
-   tira-protocol~$ make setup
+   tira-protocol~$ make build
    ```
 
 
 1. Copy the (pre)compiled ones:
    ```bash
+   tira/~$ mkdir -p tira-application/src/tira/proto
    tira/~$ cp -r  tira-protocol/build/python/* tira-application/src/tira/proto
    ```
 
