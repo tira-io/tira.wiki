@@ -1,6 +1,6 @@
 # Setup
 
-## Local Dev Setup
+## Local Development
 
 ### Preparation:
 
