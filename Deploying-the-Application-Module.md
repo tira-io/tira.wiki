@@ -24,13 +24,13 @@
 
    ```bash
    # in the settings .yaml, change the `grpc_host` key to `local`
-   ~$ python3 test/grpc/test_grpc_host_server.py
+   tira/tira-application/test/grpc~$ python3 test_grpc_host_server.py
    ```
 
 ### Setup:
- 
+NOTE: When using the tira user, make sure the tira user can write at tira-root and read/write at the tira-application sources. Then run the following commands after `su tira`.
+
    ```bash
-   # NOTE: run-dev requires a tira user that can write at tira-root. 
    ~$ make setup  # This creates the virtual environment and prepares Django's database
    ~$ make run-dev  # This updates the config and runs the server within the venv.
    ```
