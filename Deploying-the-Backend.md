@@ -15,6 +15,11 @@ TIRA host requires TIRA model to be mounted at `/mnt/nfs/tira/`. Installation in
 
 Second option is to use [toy model](https://github.com/tira-io/tira/tree/master/tira-model/src) with the necessary minimum files mounted at `/mnt/nfs/tira/` on the local machine.
 
+```bash
+$ mkdir -p /mnt/nfs/tira
+$ sudo mount --bind <tira-home>/tira-model/src /mnt/nfs/tira/
+```
+
 
 Running a dockerized TIRA Host
 ---------------------
