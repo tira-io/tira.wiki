@@ -18,8 +18,14 @@ Second option is to use [toy model](https://github.com/tira-io/tira/tree/master/
 ```bash
 $ mkdir -p /mnt/nfs/tira
 $ sudo mount --bind <tira-home>/tira-model/src /mnt/nfs/tira/
+$ sudo chown -R 1010:1010 /mnt/nfs/tira #set the permissions of the mounted tira model to tira user/group
 ```
 
+- Permissions of TIRA model folder contents should be set to id 1010 (the id of the tira user and group):
+  - Folder ```<tira-home>/tira-host/build/initial-docker-tira-model``` in the current project is a sample TIRA data model including test Alpine Linux VM image.
+```bash
+$ sudo chown -R 1010:1010 <tira-home>/tira-host/build/initial-docker-tira-model
+```
 
 Running a dockerized TIRA Host
 ---------------------
@@ -30,8 +36,6 @@ In order to successfully run dockerized TIRA Host following requirements should 
 
 - VirtualBox 6.1.16 and extension pack (see [Dockerfile](https://github.com/tira-io/tira/blob/master/tira-host/build/Dockerfile) for details)
 - Docker
-- Permissions of TIRA model folder contents should be set to ```tira``` user/group: ```sudo chown -R 1010:1010 initial-docker-tira-model```
-  - Folder ```<tira-home>/tira-host/build/initial-docker-tira-model``` in the current project is a sample TIRA data model including test Alpine Linux VM image.
 
 ### Build the image
 
