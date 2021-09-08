@@ -31,7 +31,7 @@ In order to successfully run dockerized TIRA Host following requirements should 
 - VirtualBox 6.1.16 and extension pack (see [Dockerfile](https://github.com/tira-io/tira/blob/master/tira-host/build/Dockerfile) for details)
 - Docker
 - Permissions of TIRA model folder contents should be set to ```tira``` user/group: ```sudo chown -R 1010:1010 initial-docker-tira-model```
-  - Folder ```initial-docker-tira-model``` in the current project is a sample TIRA data model including test Alpine Linux VM image.
+  - Folder ```<tira-home>/tira-host/build/initial-docker-tira-model``` in the current project is a sample TIRA data model including test Alpine Linux VM image.
 
 ### Build the image
 
