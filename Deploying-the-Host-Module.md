@@ -15,9 +15,9 @@ docker
 1. Copy or link a tira model (i.e. the [toy model](https://github.com/tira-io/tira/tree/master/tira-model/src) at tira/tira-model/src/) to /mnt/ceph/tira/.
 
 ```bash
-tira-host~# mkdir -p /mnt/ceph/tira
-tira-host~# mount --bind <tira-home>/tira-model/src /mnt/ceph/tira/
-tira-host~# ln -s ../tira-model/src /mnt/ceph/tira
+tira-host~$ sudo mkdir -p /mnt/ceph/tira
+tira-host~$ sudo mount --bind <tira-home>/tira-model/src /mnt/ceph/tira/
+tira-host~$ sudo ln -s ../tira-model/src /mnt/ceph/tira
 ```
 
 2. (Compile and) Copy the TIRA Protocol files:
