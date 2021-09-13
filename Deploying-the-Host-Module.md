@@ -14,7 +14,6 @@
 ```bash
 tira-host~$ sudo mkdir -p /mnt/ceph/tira
 tira-host~$ sudo mount --bind <tira-home>/tira-model/src /mnt/ceph/tira/
-tira-host~$ sudo ln -s ../tira-model/src /mnt/ceph/tira
 ```
 
 2. (Compile and) Copy the TIRA Protocol files:
