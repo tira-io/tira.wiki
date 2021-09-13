@@ -51,9 +51,3 @@ OR
    ~$ make docker-run-tira-application  # Run the docker container with the make command (deploy mode)
    ~$ make docker-publish-tira-application  # (optional) Publish a new version to docker hub
    ```  
-
-## Kubernetes
-
-   ```bash
-   ~$ make k8s-deploy-tira-application  # Remove current pods and create a new pod using the :lastest image on dockerhub.
-   ```  
