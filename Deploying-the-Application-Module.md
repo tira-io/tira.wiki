@@ -1,5 +1,3 @@
-# Setup
-
 ## Local Development
 
 ### Preparation:
