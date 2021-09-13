@@ -1,17 +1,12 @@
-TIRA host
-======
-  - [Setting up TIRA host locally](#setting-up-tira-host-locally)
-  - [Running a dockerized TIRA Host](#running-a-dockerized-tira-host)
+## Local Development
 
+### Preparation:
 
-Setting up TIRA host locally
----------------------
-
-### CephFS TIRA storage
+1. CephFS TIRA storage
 
 TIRA host requires TIRA model to be mounted at `/mnt/nfs/tira/`. Installation instructions of the CephFS client can be found [here](https://git.webis.de/code-generic/code-admin-knowledge-base/-/blob/master/services/ceph/cephfs-usage.md).
 
-### Toy model
+Toy model
 
 Second option is to use [toy model](https://github.com/tira-io/tira/tree/master/tira-model/src) with the necessary minimum files mounted at `/mnt/nfs/tira/` on the local machine.
 
@@ -53,31 +48,3 @@ make build-tira-docker
 make run-tira-docker-dev
 ```
 
-## Deployment on a betaweb machine
-
-Deployment of TIRA host on betaweb cluster machines is done via Salt. In general, the following steps are performed on the host machines:
-
-- applying tira salt state:
-  - iptables update
-  - virtualbox, extpack
-  - mount /mnt/ceph/tira
-  - tira user, ssh keys
-  - dnsmasq config
-- modifying /usr/bin/tira to execute tira commands inside the container:
-  ```bash
-    #!/bin/bash
-    docker exec -it tira tira "$@"
-  ```
-- adding tira user to docker group: ```sudo usermod -aG docker tira```
-- importing the specific version of TIRA host image stored at `/mnt/ceph/tira/data/tira-dockerized-host-images/tira-io-tira-host-$(VERSION).tar`
-- starting tira-host container
-
-### Test betaweb deployment
-There are several betaweb machines dedicated to run test versions of tira-host images. The list `test_env_servers` of these test machines is specified in `code-saltstack/src/srv/salt/states/tira/tira-host-docker/init.sls`. Current version of test image is `/mnt/ceph/tira/data/tira-dockerized-host-images/tira-io-tira-host-0.0.3-dev.tar`.
-
-### Applying tira state
-
-```bash
-# to apply tira state to specific betaweb machine, on betaweb020 execute
-salt '[betawebXXX].*' state.apply tira
-```
