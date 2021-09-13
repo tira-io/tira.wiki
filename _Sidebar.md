@@ -4,7 +4,7 @@
 
 ## Setup and Deployment
 
-[Host](Deploying-the-Backend)
+[Host](Deploying-the-Host-Module)
 
 <!--[Model](Deploying-the-Model)-->
 
@@ -27,7 +27,7 @@
 
 [Discourse Maintenance](Frontend-Maintenance)
 
-[Webis Deployment](TIRA-Administration)
+[Webis Deployment](Webis-Deployment)
 
 [TIRA Maintenance](TIRA-Maintenance)
 
