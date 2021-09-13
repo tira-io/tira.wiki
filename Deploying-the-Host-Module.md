@@ -1,4 +1,4 @@
-### Build the Docker Image
+## Build the Docker Image
 
 ```bash
 ~$ make build-tira-docker
