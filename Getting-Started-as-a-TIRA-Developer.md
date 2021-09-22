@@ -3,8 +3,15 @@ To start developing the TIRA-Platform, you must setup TIRA locally on your machi
 ## 1. System
 1. Make sure you are on Ubuntu 20.04 LTS or keep in mind the following instructions might differ for your system.
 2. Install the dependencies
-    - [Docker](https://docs.docker.com/get-docker/)
-    - VirtualBox 6.1.26 with extension pack
+    - Docker (for more infos see their [installation guide](https://docs.docker.com/get-docker/))
+    ```bash
+     ~$ sudo apt-get remove docker docker-engine docker.io containerd runc
+     ~$ sudo apt-get update
+     ~$ sudo apt-get install apt-transport-https ca-certificates curl gnupg lsb-release
+     ~$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+     ~$ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+    ```
+    - VirtualBox 6.1.26 with extension pack (for more infos see their [installation guide](https://www.virtualbox.org/wiki/Linux_Downloads))
     ```bash
     ~$ wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
     ~$ wget -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
@@ -55,12 +62,12 @@ tira-host~$ make build-tira-docker
 
 2. Copy the TIRA Protocol files:
 ```bash
-tira/~$ mkdir -p tira-host/src/tira_host/proto
-tira/~$ cp -r  tira-protocol/build/python/* tira-host/src/tira_host/proto
+tira~$ mkdir -p tira-host/src/tira_host/proto
+tira~$ cp -r  tira-protocol/build/python/* tira-host/src/tira_host/proto
 ```
 
 3. Run the container
 ```bash
-tira-host\~$ make run-tira-docker-dev
+tira-host~$ make run-tira-docker-dev
 ```
 
