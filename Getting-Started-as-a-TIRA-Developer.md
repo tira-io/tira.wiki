@@ -4,7 +4,19 @@ To start developing the TIRA-Platform, you must setup TIRA locally on your machi
 1. Make sure you are on Ubuntu 20.04 LTS or keep in mind the following instructions might differ for your system.
 2. Install the dependencies
     - [Docker](https://docs.docker.com/get-docker/)
-    - VirtualBox 6.1.16 with extension pack (see [Dockerfile](https://github.com/tira-io/tira/blob/master/tira-host/build/Dockerfile) line 13ff)
+    - VirtualBox 6.1.26 with extension pack
+    ```bash
+    ~$ wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
+    ~$ wget -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
+
+    ~$ echo "deb [arch=amd64] http://download.virtualbox.org/virtualbox/debian $(lsb_release -cs) contrib" | sudo tee -a /etc/apt/sources.list.d/virtualbox.list
+
+    ~$ sudo apt-get update && sudo apt-get install -y --no-install-recommends --allow-unauthenticated virtualbox-6.1
+    ~$ wget https://download.virtualbox.org/virtualbox/6.1.26/Oracle_VM_VirtualBox_Extension_Pack-6.1.26.vbox-extpack
+    
+    ~$ echo "y" | sudo VBoxManage extpack install Oracle_VM_VirtualBox_Extension_Pack-6.1.26.vbox-extpack
+    ~$ rm Oracle_VM_VirtualBox_Extension_Pack-6.1.26.vbox-extpack
+    ```
 3. Mount the tira toy model (at tira/tira-model/src/) to /mnt/ceph/tira/.
    ```bash
     tira~$ sudo mkdir -p /mnt/ceph/tira
