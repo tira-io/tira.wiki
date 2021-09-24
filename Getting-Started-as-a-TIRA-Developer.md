@@ -36,7 +36,7 @@ To start developing the TIRA-Platform, you must setup TIRA locally on your machi
 
 1. Compile the protobuf files from scratch. 
    ```bash
-   tira-protocol~$ make build
+   tira-protocol~$ sudo make build
    ```
 
 2. Copy the compiled ones:
