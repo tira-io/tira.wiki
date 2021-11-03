@@ -85,4 +85,15 @@ Discourse provides the possibility to add custom HTML and CSS to a theme. We use
 
 .custom-header-links .headerLink a {
     color: #FFF !important;
-}```
+}
+```
+
+
+## General Troubleshooting
+Often times when updating the instance there can be changes in the database regarding new tables or columns, which will differ your persistent database state from the state Discourse wants it to be on.
+This can lead to various disfunctionality and can often times be solved by running `rake multisite:migrate` inside the Discourse instances pod.
+
+Disfunctionalities that occured and were solved by this include:
+ - mail not being able to be sent
+
+A look into `{your-domain}/logs` can also give you hints what went wrong and will often times suggest you to migrate.
