@@ -90,6 +90,7 @@ Discourse provides the possibility to add custom HTML and CSS to a theme. We use
 
 
 ## General Troubleshooting
+### Database Trouble
 Often times when updating the instance there can be changes in the database regarding new tables or columns, which will differ your persistent database state from the state Discourse wants it to be on.
 This can lead to various disfunctionality and can often times be solved by running `rake multisite:migrate` inside the Discourse instances pod.
 
@@ -97,3 +98,7 @@ Disfunctionalities that occured and were solved by this include:
  - mail not being able to be sent
 
 A look into `{your-domain}/logs` can also give you hints what went wrong and will often times suggest you to migrate.
+
+### Quick need to change settings
+Discourses main settings that can not be changed from within the UI are stored in your deployment at `/var/www/discourse/config/discourse.conf`. Even though this is discouraged since it is not persistent, for quick changes (e.g. domain name or SMTP user data) manually change them there and execute `sv restart unicorn`.
+To make such changes permanent you have to change the information in the image building process.
