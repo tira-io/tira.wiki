@@ -20,6 +20,8 @@ tira-host~$ sudo mount --bind <tira-home>/tira-model/src /mnt/ceph/tira/
 
 ```bash
 tira-protocol/~$ make build  # optional
+tira/~$ sudo mv tira-host/src/tira-alias.sh /usr/bin/tira  # set tira alias to use the container on localhost
+tira/~$ sudo chmod 775 /usr/bin/tira
 tira/~$ mkdir -p tira-host/src/tira_host/proto
 tira/~$ cp -r  tira-protocol/build/python/* tira-host/src/tira_host/proto
 ```
