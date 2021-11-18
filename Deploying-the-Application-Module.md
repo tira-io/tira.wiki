@@ -1,51 +1,60 @@
 ## Local Development
 
-### Preparation:
+The following steps will setup a local tira-application, tira-applicationi-grpc, and a mockup host to talk to. By default, it uses tira/tira-model which comes with this repo. 
 
-0. (optional) Install Protobuf if you want to compile the protobuf files from scratch. 
+0. Install Protobuf and compile the tira protocol. Install Python3, pip, and virtualenv
    ```bash
    tira-protocol~$ make build
+                ~$ sudo apt-get update && sudo apt-get install python3 python3-pip python3-venv 
    ```
 
-
-1. Copy the (pre)compiled ones:
-   ```bash
-   tira/~$ mkdir -p tira-application/src/tira/proto
-   tira/~$ cp -r  tira-protocol/build/python/* tira-application/src/tira/proto
-   ```
-
-2. Update the configuration `tira-application/config/settings-dev.yml` to match your local setup 
-
-3. (optional) Create a user named `tira` with rw-permissions on the `tira_root` specified in the configuration above.
-
-4. (optional) Setup the mock-host:
-
-   ```bash
-   # in the settings .yaml, change the `grpc_host` key to `local`
-   tira/tira-application/test/grpc~$ python3 test_grpc_host_server.py
-   ```
-
-### Setup:
-NOTE: When using the tira user, make sure the tira user can write at tira-root and read/write at the tira-application sources. Then run the following commands after `su tira`.
-
+1. Setup the local environment
    ```bash
    ~$ make setup  # This creates the virtual environment and prepares Django's database
-   ~$ make run-dev  # This updates the config and runs the server within the venv.
    ```
 
-OR
-
-   ```bash  
-   ~$ make setup  # This creates the virtual environment and prepares Django's database
-   ~$ cp tira-application/config/settings-dev.yml tira-application/src/config/settings-dev.yml  # Copy the config file:
-   (venv) ~$ python3 src/manage.py runserver 8080  # Run the server from within the venv
-   ```  
+2. Setup the local environment
+   ```bash
+   ~$ make run-develop  # This updates the config and runs the server within the venv.
+   ```
 
 ## Docker
 
+You need to run two docker containers for a tira-application: `registry.webis.de/code-lib/public-images/tira-application` and `registry.webis.de/code-lib/public-images/tira-application-grpc`. 
+
    ```bash
-   tira-protocol~$ make build  # (optional) Build the protobuf libraries from source. 
+   ~$ docker run -d --rm --name=tira-application \
+		 -p 8080:80 \
+		 -v=/path/to/tira-model:/mnt/ceph/tira \
+		 registry.webis.de/code-lib/public-images/tira-application:latest
+
+   ~$ docker run -d --rm --name=tira-application-grpc \
+		-p 50052:50052 \
+		 -v=/path/to/tira-model:/mnt/ceph/tira \
+		 registry.webis.de/code-lib/public-images/tira-application-grpc:latest
+   ```  
+
+## Build and Deploy
+
+### Re-build the docker images: 
+
+   ```bash
+   tira-protocol~$ make build  # Build the protobuf libraries from source. 
+   ~$ make setup  # This creates the virtual environment and prepares Django's database
    ~$ make docker-build-tira-application  # Build the docker image (deploy mode with nginx)
    ~$ make docker-run-tira-application  # Run the docker container with the make command (deploy mode)
-   ~$ make docker-publish-tira-application  # (optional) Publish a new version to docker hub
+   ~$ make docker-publish-tira-application  # (optional) Publish a new version
+   ```  
+
+These make targets the the deployment configuration: `tira/tira-application/config/settings-deploy.yml`
+
+### Development
+
+The settings used for this local deployment are: `tira/tira-application/config/settings-dev.yml` 
+
+Frequently used development commands are:
+
+   ```bash
+   tira-application/src~$ python3 manage.py runserver 8080  # Start the application without any grpc server
+   tira-application/src~$ python3 manage.py grpc_server  # Start only the application's grpc server
    ```  
