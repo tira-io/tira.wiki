@@ -20,8 +20,6 @@
 
 <!--[Discourse Maintenance](Frontend-Maintenance)-->
 
-[Webis Deployment](Webis-Deployment)
-
 [TIRA Maintenance](TIRA-Maintenance)
 
 [TIRA Development](TIRA-Development)
