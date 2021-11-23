@@ -4,7 +4,7 @@ There are two steps to backing up a virtual machine: Backing up the appliance, a
 Run the following command on the host where the machine is hosted
 - `tira vm-backup vmname username`
 
-Make sure the machine is backed up on ceph under `/mnt/ceph/tira/backup`.
+Make sure the machine is backed up on ceph under `<tira-model>/backup`.
 
 Now delete the machine from the host by running:
 - `tira vm-delete vmname`
