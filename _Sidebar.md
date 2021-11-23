@@ -10,7 +10,7 @@
 
 [Web](Deploying-the-Web-Module)
 
-[Discourse](Deploying-the-Disraptor-wrapper)
+<!--[Discourse](Deploying-the-Disraptor-wrapper)-->
 
 [Application](Deploying-the-Application-Module)
 
@@ -25,7 +25,7 @@
 
 ## System Maintenance
 
-[Discourse Maintenance](Frontend-Maintenance)
+<!--[Discourse Maintenance](Frontend-Maintenance)-->
 
 [Webis Deployment](Webis-Deployment)
 
