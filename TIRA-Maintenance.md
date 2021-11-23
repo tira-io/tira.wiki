@@ -1,4 +1,3 @@
-
 ### Virtual Machine Backup
 There are two steps to backing up a virtual machine: Backing up the appliance, and backing up all user metadata associated with that machine on TIRA.
 #### Backing up the appliance:
@@ -15,22 +14,6 @@ Backup all user metadata by running:
 - `./usr/lib/tira/tira-vm-info-backup.py -u username -b` and confirming when prompted.
 
 You might need to install the `rich` and `click` packages if those are not yet installed on that particular host (`pip3 install rich click`) It would be useful to add this install step to the tira saltsate.
-
-
-
-***
-
-### Useful Commands
-  - Removal of inaccessible VMs (leftovers from failed unsandboxing):
-      - <code>sudo salt 'betaweb*' cmd.run 'sudo -i -u tira VBoxManage list vms | grep "&lt;inaccessible&gt;"'</code>
-      - Make sure that the last command did not do something strange
-      - <code>sudo salt 'betaweb*' cmd.run 'sudo -i -u tira VBoxManage list vms | grep "&lt;inaccessible&gt;" | cut -d " " -f 2 | cut -d "{" -f 2 | cut -d "}" -f 1 | sudo -i -u tira xargs -L 1 VBoxManage unregistervm'</code>
-  
-  - Graceful shutdown of VMs on multiple machines via salt:
-      - <code>sudo salt -E 'betaweb(122|011|034|031|024).medien.uni-weimar.de' cmd.run 'sudo -i -u tira VBoxManage list runningvms | cut -d " " -f 1 | sudo -i -u tira xargs -L 1 tira vm-shutdown'</code>
-  
-  - Apply TIRA state from salt master (currently betaweb020) while avoiding connection resets by Gitlab:
-      - <code>for i in $(seq -w 0 13);do sudo salt "betaweb$i*.medien*" state.apply tira;done</code>
 
 ### Migration of VM's between hosts
 
@@ -66,20 +49,19 @@ You might need to install the `rich` and `click` packages if those are not yet i
         ~$ VBoxManage modifyvm "<vm name>" --vrdeauthtype external
         ```
 
-  4. NFS model:
+  4. Tira-model:
         ```bash
-        ~$ nano /mnt/nfs/tira/model/virtual-machines/virtual-machines.txt
+        ~$ nano <tira-model>/model/virtual-machines/virtual-machines.txt
         # Change host and vm name to correspond to new host and name.
-        ~$ nano /mnt/nfs/tira/model/users/users.txt
-        ~$ nano /mnt/nfs/tira/model/users/<vm name>.txt
+        ~$ nano <tira-model>/model/users/users.txt
+        ~$ nano <tira-model>/model/users/<vm name>.txt
         # Change vm name, vm id, ports, and host to correspond to new host and names.
         ```
 
   - *Limitations*:
   Hard disk drive name cannot be changed and will include old host vm id.
 
-    
-    
+
 ### Backup of all VM's on one host:
     
 ```bash
@@ -94,9 +76,9 @@ If you need to re-use an old username, which might occur if you accidentally cre
 
 1. Delete the corresponding virtual machine by running <code>tira vm-delete {vm-name}</code>
 
-2. Remove the corresponding user block from the following file: <code>/mnt/ceph/tira/model/users/users.prototext</code>
+2. Remove the corresponding user block from the following file: <code><tira-model>/model/users/users.prototext</code>
 
-3. Delete the <code>{username}.prototext</code> file from the <code>/mnt/ceph/tira/model/virtual-machines/</code> directory.
+3. Delete the <code>{username}.prototext</code> file from the <code><tira-model>/model/virtual-machines/</code> directory.
 
 ### helpful commands
 
