@@ -1,6 +1,6 @@
 ## Local Development
 
-The following steps will setup a local tira-application, tira-applicationi-grpc, and a mockup host to talk to. By default, it uses tira/tira-model which comes with this repo. 
+The following steps will setup a local tira-application and tira-application-grpc. By default, it uses tira/tira-model which comes with this repo. 
 
 0. Install Protobuf and compile the tira protocol. Install Python3, pip, and virtualenv
    ```bash
@@ -57,4 +57,6 @@ Frequently used development commands are:
    ```bash
    tira-application/src~$ python3 manage.py runserver 8080  # Start the application without any grpc server
    tira-application/src~$ python3 manage.py grpc_server  # Start only the application's grpc server
+   tira-application/src~$ python3 manage.py run_develop  # Start the application and  the application's grpc server. This is used in make run-develop and the container
+   tira-application/src~$ python3 manage.py run_mockup  # Start the application, the application's grpc server, and a mock host grpc server that will reply to the application with fake commands. This is the simplest way to develop the application.
    ```  
