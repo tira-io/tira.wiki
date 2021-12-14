@@ -47,12 +47,12 @@
   1. Run <code>tira vm-create **ovaName** **userId**</code>
       - **ovaName** must be chosen from the list of available images. The current default should be `tira-ubuntu-20-04-server-64bit.ova`. you can look up alternatives with `tira vm-create -l`.
       - **userId** is the internal name of the VM. This must be unique. 
-  2. Create the discourse invite link:
+  2. Restart the frontend application in the namespace `services-tira` so that it knows the new VM (only until [this issue is done](https://github.com/tira-io/tira/issues/158))
+  3. Create the discourse invite link:
      - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Create Discourse Group
      - Open your developer tools, and go to the network page.
      - Enter the name of the VM.
      - Extract the invite link for the virtual machine from the Post response.
-  3. Restart the frontend application so that it knows the new VM (only until [this issue is done](https://github.com/tira-io/tira/issues/158))
 
  - Note: Windows 7 has a maximum user account name length of 20 characters. The Windows .ova is deprecated.
  - Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira`
