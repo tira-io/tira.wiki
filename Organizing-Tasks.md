@@ -41,16 +41,22 @@
 
 
 ### Create a virtual machine (for a user)
-  1. Run <code>tira k8s tira vm-create -r **server** **ovaName** **userId**</code>
-      - **ovaName** must be chosen from the list of available images: `tira k8s tira vm-create -l`.
-      - **server** is where the machine should run (e.g., *betaweb001*; **Attention:** a VM can not run on the same host as the tira-web-frontend, i.e. do not create vms on betaweb127 and 
+  0. Login to the betaweb machine on which you want to create the virtual machine and make the tira user the active one.
+      - Attention, only use already migrated betaweb hosts. The list of migrated hosts is currently maintained in [this issue](https://github.com/tira-io/tira/issues/124).
+      - Become the tira user: `sudo su tira`
+  1. Run <code>tira vm-create **ovaName** **userId**</code>
+      - **ovaName** must be chosen from the list of available images. The current default should be `tira-ubuntu-20-04-server-64bit.ova`. you can look up alternatives with `tira vm-create -l`.
       - **userId** is the internal name of the VM. This must be unique. 
+  2. Create the discourse invite link:
+     - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Create Discourse Group
+     - Open your developer tools, and go to the network page.
+     - Enter the name of the VM.
+     - Extract the invite link for the virtual machine from the Post response.
 
- - Note: You need a local tira command with k8s integration to run `tira k8s` (see [the instructions](#local-installation-of-the-tira-command-on-your-machine)).
- - Note: `tira vm-create` provides you with an invite link for new users to TIRA. If the user already has an account on tira.io, add this user to the group <code>www.tira.io/g/tira_vm_**userId**</code>
  - Note: Windows 7 has a maximum user account name length of 20 characters. The Windows .ova is deprecated.
  - Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira`
- - Note: Only create new VMs on `dockerized_tira_hosts` ([See here](https://git.webis.de/code-generic/code-saltstack/-/blob/master/src/srv/salt/pillars/tira.sls)).
+ - Note: Only create new VMs on migrated `dockerized_tira_hosts` ([See here](https://github.com/tira-io/tira/issues/124)).
+
 
 
 ### Add a dataset
