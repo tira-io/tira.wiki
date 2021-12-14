@@ -53,6 +53,8 @@
      - Open your developer tools, and go to the network page.
      - Enter the name of the VM.
      - Extract the invite link for the virtual machine from the Post response.
+  4. Final "smoke test"
+     - double check that you can start and stop the VM in the frontend, and that you can login via SSH.
 
  - Note: Windows 7 has a maximum user account name length of 20 characters. The Windows .ova is deprecated.
  - Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira`
