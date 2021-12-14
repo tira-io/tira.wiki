@@ -52,6 +52,7 @@
      - Open your developer tools, and go to the network page.
      - Enter the name of the VM.
      - Extract the invite link for the virtual machine from the Post response.
+  3. Restart the frontend application so that it knows the new VM (only until [this issue is done](https://github.com/tira-io/tira/issues/158))
 
  - Note: Windows 7 has a maximum user account name length of 20 characters. The Windows .ova is deprecated.
  - Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira`
