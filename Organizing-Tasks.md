@@ -49,9 +49,9 @@
       - **userId** is the internal name of the VM. This must be unique. 
   2. Restart the frontend application in the namespace `services-tira` so that it knows the new VM (only until [this issue is done](https://github.com/tira-io/tira/issues/158))
       - On your local machine run `kubectl config set-context --current --namespace=services-tira` to set the namespace
-      - `kubectl get all|grep 'pod/tira-application'|grep -v disraptor|grep -v grpc` to get the name of the <TIRA-APPLICATION-POD>
-      - `kubectl delete pod <TIRA-APPLICATION-POD>` to delete the pod
-      - The <TIRA-APPLICATION-POD> will then restart automatically.
+      - `kubectl get all|grep 'pod/tira-application'|grep -v disraptor|grep -v grpc` to get the name of the TIRA-APPLICATION-POD
+      - `kubectl delete pod TIRA-APPLICATION-POD` to delete the pod
+      - The TIRA-APPLICATION-POD will then restart automatically.
   3. Restart the tira-host docker image (only until [this issue is done](https://github.com/tira-io/tira/issues/166))
   4. Create the discourse invite link:
      - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Create Discourse Group
