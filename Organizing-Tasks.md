@@ -57,7 +57,7 @@
       - `docker restart TIRA-HOST-CONTAINER-ID` to restart it
   4. Create the discourse invite link:
      - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Create Discourse Group
-     - Open your developer tools, and go to the network page.
+     - Open your browser's developer tools, and go to the network page.
      - Enter the name of the VM.
      - Extract the invite link for the virtual machine from the Post response.
   5. Final "smoke test"
