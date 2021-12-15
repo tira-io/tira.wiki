@@ -61,7 +61,8 @@
      - Enter the name of the VM.
      - Extract the invite link for the virtual machine from the Post response.
   5. Final "smoke test"
-     - double check that you can start and stop the VM in the frontend, and that you can login via SSH.
+     - double check that you can start and stop the VM in the frontend by accessing https://www.tira.io/task/touche-task-2/user/USER_NAME_FOR_VM
+     - and that you can login via SSH
 
  - Note: Windows 7 has a maximum user account name length of 20 characters. The Windows .ova is deprecated.
  - Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira`
