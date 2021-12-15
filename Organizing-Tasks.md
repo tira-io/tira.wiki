@@ -53,6 +53,8 @@
       - `kubectl delete pod TIRA-APPLICATION-POD` to delete the pod
       - The TIRA-APPLICATION-POD will then restart automatically.
   3. Restart the tira-host docker image (only until [this issue is done](https://github.com/tira-io/tira/issues/166))
+      - `docker ps` to get the TIRA-HOST-CONTAINER-ID
+      - `docker restart TIRA-HOST-CONTAINER-ID` to restart it
   4. Create the discourse invite link:
      - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Create Discourse Group
      - Open your developer tools, and go to the network page.
