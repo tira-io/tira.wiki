@@ -44,6 +44,8 @@
   0. Login to the betaweb machine on which you want to create the virtual machine and make the tira user the active one.
       - Attention, only use already migrated betaweb hosts. The list of migrated hosts is currently maintained in [this issue](https://github.com/tira-io/tira/issues/124).
       - Become the tira user: `sudo su tira`
+      - Hosts should have at most 4 VMs: Check this with `tira vm-list | grep THIS-BETAWEB-MACHINE`
+      - Check if there is a docker tira-host running on this betaweb machine by using `docker ps -a` (if no host is running choose another betaweb machine from the list, and change this ones status to "ready for migration")
   1. Run <code>tira vm-create **ovaName** **userId**</code>
       - **ovaName** must be chosen from the list of available images. The current default should be `tira-ubuntu-20-04-server-64bit.ova`. you can look up alternatives with `tira vm-create -l`.
       - **userId** is the internal name of the VM. This must be unique. 
