@@ -72,6 +72,14 @@
 
 
 
+### Reload website data
+Most actions below will require you to reload the website data to make your changes visible.
+  - https://www.tira.io/tira-admin
+  - "System actions"
+  - "Reload Website Data"
+
+
+
 ### Add a dataset
   1. Put the instances data into <code>tira/data/datasets/**type**-datasets/**taskId**/**datasetId**</code> and the ground-truth into <code>tira/data/datasets/**type**-datasets-truth/**taskId**/**datasetId**</code>, where
       - **type** is *training* when you want participants to see it and *test* otherwise
@@ -83,6 +91,7 @@
       - Change the **evaluatorId** (must have the prefix "*evaluator*"; in doubt, use "*evaluator1*")
       - Change **isConfidential** to *true* for test sets and *false* for training sets
   3. If you already set up an evaluation machine (see there), add the **datasetId** as **trainingDataset** or **testDataset** to the <code>tira/model/tasks/**taskId**.prototext</code>
+  4. [Reload website data](#reload-website-data)
 
 
 ### Set up the evaluation machine (aka master)
@@ -100,6 +109,7 @@
       - Use the **hostId** of the panel in which the task should appear on <a href="https://www.tira.io/tasks/">the tasks page</a>
   5. Give yourself permission to the VM on tira.io (if you followed [the instructions](#get-a-reviewer-account))
   6. Add an evaluation script (up next)
+  7. [Reload website data](#reload-website-data)
 
 
 ### Add an evaluation script
@@ -110,6 +120,7 @@
       - **workingDirectory** should be "" (aka user home)
       - **measures** are the column headers for the result table (comma-separated)
       - **measureKeys** are the keys used by your evaluation script
+  3. [Reload website data](#reload-website-data)
 
 
 ### Local installation of the tira command on your machine
@@ -121,6 +132,8 @@
 
 
 ### Troubleshooting
+  - Changes do not show up on the website
+      - [Reload website data](#reload-website-data)
   - Error on creating a virtual machine: *VBoxNetAdpCtl: Error while adding new interface: failed to open /dev/vboxnetctl: No such file or directory*, usually comes with an error on vm start: *Nonexistent host networking interface, name 'vboxnetXX'*.
       - Log in as webis
       - Check if /dev/vboxnetctl exists <code>ls /dev/vboxnetctl</code>. If not, proceed. If yes, there is a different error.
