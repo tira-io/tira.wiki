@@ -48,6 +48,13 @@ You need to run two docker containers for a tira-application: `registry.webis.de
 
 These make targets the the deployment configuration: `tira/tira-application/config/settings-deploy.yml`
 
+### Run the tests
+
+   ```bash 
+   application/src~$ python3 manage.py test test tira/tests/  # run all tests in application/src/tira/tests
+   application/src~$ python3 manage.py test test tira/tests/tests.py  # run an individual test module
+   ```
+
 ### Development
 
 The settings used for this local deployment are: `tira/tira-application/config/settings-dev.yml` 
