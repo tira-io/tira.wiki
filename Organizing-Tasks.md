@@ -123,7 +123,7 @@
 
 ### Troubleshooting
   - Changes do not show up on the website
-      - [Reload website data](#reload-website-data)
+      - Got to https://tira.io/tira-admin -> System Actions -> Reload Data
   - Error on creating a virtual machine: *VBoxNetAdpCtl: Error while adding new interface: failed to open /dev/vboxnetctl: No such file or directory*, usually comes with an error on vm start: *Nonexistent host networking interface, name 'vboxnetXX'*.
       - Log in as webis
       - Check if /dev/vboxnetctl exists <code>ls /dev/vboxnetctl</code>. If not, proceed. If yes, there is a different error.
