@@ -49,15 +49,13 @@
   1. Run <code>tira vm-create **ovaName** **userId**</code>
       - **ovaName** must be chosen from the list of available images. The current default should be `tira-ubuntu-20-04-server-64bit.ova`. you can look up alternatives with `tira vm-create -l`.
       - **userId** is the internal name of the VM. This must be unique. 
-  2. Restart the tira-host docker image (only until [this issue is done](https://github.com/tira-io/tira/issues/166))
-      - `docker ps` to get the TIRA-HOST-CONTAINER-ID
-      - `docker restart TIRA-HOST-CONTAINER-ID` to restart it
-  3. Create the discourse invite link:
+  2. Reload the website data and create the discourse invite link:
+     - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Reload VM Data
      - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Create Discourse Group
      - Open your browser's developer tools, and go to the network page.
      - Enter the name of the VM.
      - Extract the invite link for the virtual machine from the Post response.
-  4. Final "smoke test"
+  3. Final "smoke test"
      - double check that you can start and stop the VM in the frontend by accessing https://www.tira.io/task/touche-task-2/user/USER_NAME_FOR_VM
      - and that you can login via SSH
 
