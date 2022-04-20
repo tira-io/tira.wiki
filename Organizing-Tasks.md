@@ -1,3 +1,28 @@
+## Get a reviewer account
+ - Create an account at [https://www.tira.io/](https://www.tira.io/) and ask an admin to add you to the [tira_reviewer](https://www.tira.io/g/tira_reviewer) group.
+
+
+## Create a virtual machine (for a user)
+  0. Login to the betaweb machine on which you want to create the virtual machine and make the tira user the active one.
+      - Attention, only use already migrated betaweb hosts. The list of migrated hosts is currently maintained in [this issue](https://github.com/tira-io/tira/issues/124).
+      - Become the tira user: `sudo su tira`
+      - Hosts should have at most 4 VMs: Check this with `tira vm-list | grep THIS-BETAWEB-MACHINE`
+      - Check if there is a docker tira-host running on this betaweb machine by using `docker ps -a` (if no host is running choose another betaweb machine from the list, and change this ones status to "ready for migration")
+  1. Run <code>tira vm-create **ovaName** **userId**</code>
+      - **ovaName** must be chosen from the list of available images. The current default should be `tira-ubuntu-20-04-server-64bit.ova`. you can look up alternatives with `tira vm-create -l`.
+      - **userId** is the internal name of the VM. This must be unique. 
+  2. Reload the website data and create the discourse invite link:
+     - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Reload VM Data
+     - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Create Discourse Group
+         - The invite link should be displayed to you. Send this to the user. If the user already has an account, add him to the group tira_vm-username. 
+  3. Final "smoke test"
+     - double check that you can start and stop the VM in the frontend by accessing https://www.tira.io/task/TASK_ID/user/VM_ID
+     - and that you can login via SSH
+
+ - Note: Windows 7 has a maximum user account name length of 20 characters. The Windows .ova is deprecated.
+ - Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira`
+ - Note: Only create new VMs on migrated `dockerized_tira_hosts` ([See here](https://github.com/tira-io/tira/issues/124)).
+
 ### Modifying virtual machines
   - Login to the machine where the VM exists (ssh tira@betawebXYZ)
   - Locate the complete **vmName** from <code>tira/model/users/**users**.prototext</code> 
@@ -36,35 +61,28 @@
       - <code>tira vm-start **userId**</code>
       - Note that this allows connections by SFTP, but not by SSH (as the home directory is not writable)
 
-### Get a reviewer account
- - Create an account at [https://www.tira.io/](https://www.tira.io/) and ask an admin to add you to the [tira_reviewer](https://www.tira.io/g/tira_reviewer) group.
+## Moderate a Task:
 
+1. Log in to tira.io with a reviewer account. 
+2. (optional) Add a new organizer using `Add organizer` on the website. 
+3. Create a master-vm (see (Set up the master-vm)[#set-up-the-master-vm])
+4. Reload the vm's on the Admin Panel on the website.
+5. Add a new task using `Add Task` on the website. Requires a master-vm
+6. Add a new dataset using `Add Dataset` on the page of the respective task. You can also add the evaluator data during this step.
+7. Install the evaluator on the master-vm in accordance to the data entered during step. 6
 
-### Create a virtual machine (for a user)
-  0. Login to the betaweb machine on which you want to create the virtual machine and make the tira user the active one.
-      - Attention, only use already migrated betaweb hosts. The list of migrated hosts is currently maintained in [this issue](https://github.com/tira-io/tira/issues/124).
-      - Become the tira user: `sudo su tira`
-      - Hosts should have at most 4 VMs: Check this with `tira vm-list | grep THIS-BETAWEB-MACHINE`
-      - Check if there is a docker tira-host running on this betaweb machine by using `docker ps -a` (if no host is running choose another betaweb machine from the list, and change this ones status to "ready for migration")
-  1. Run <code>tira vm-create **ovaName** **userId**</code>
-      - **ovaName** must be chosen from the list of available images. The current default should be `tira-ubuntu-20-04-server-64bit.ova`. you can look up alternatives with `tira vm-create -l`.
-      - **userId** is the internal name of the VM. This must be unique. 
-  2. Reload the website data and create the discourse invite link:
-     - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Reload VM Data
-     - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Create Discourse Group
-     - Open your browser's developer tools, and go to the network page.
-     - Enter the name of the VM.
-     - Extract the invite link for the virtual machine from the Post response.
-  3. Final "smoke test"
-     - double check that you can start and stop the VM in the frontend by accessing https://www.tira.io/task/touche-task-2/user/USER_NAME_FOR_VM
-     - and that you can login via SSH
+Alternatively, edit the file database and reindex the files via the admin panel. **This is deprecated and discouraged**.
 
- - Note: Windows 7 has a maximum user account name length of 20 characters. The Windows .ova is deprecated.
- - Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira`
- - Note: Only create new VMs on migrated `dockerized_tira_hosts` ([See here](https://github.com/tira-io/tira/issues/124)).
+### Set up the master vm
+  1. Create the virtual machine using <code>tira vm-create</code>. The name should end with *-master*.
+  2. Connect to the TIRA host container: `docker exec -ti $(docker ps|grep 'tira-io/tira-host'|awk '{print $1}') bash`
+  3. Give yourself permission to the VM's group on tira.io (if you followed [the instructions](#get-a-reviewer-account))
+  4. **For each dataset you add:** Give the virtual machine access to all test and truth directories
+     <code>VBoxManage sharedfolder add **virtualMachineId** --name **typeDirectory** --hostpath /mnt/ceph/tira/data/datasets/**typeDirectory**/ --readonly --automount</code>
+     Where you need to run it three times with **typeDirectory** being test-datasets, test-datasets-truth, and training-datasets-truth, respectively.
 
+### Add a dataset via file database
 
-### Add a dataset
   1. Put the instances data into <code>tira/data/datasets/**type**-datasets/**taskId**/**datasetId**</code> and the ground-truth into <code>tira/data/datasets/**type**-datasets-truth/**taskId**/**datasetId**</code>, where
       - **type** is *training* when you want participants to see it and *test* otherwise
       - **taskId** is the name of the respective task
@@ -80,27 +98,22 @@
       - -> System Actions -> Reload VM Data
 
 
-### Set up the evaluation machine (aka master)
-  1. Create the virtual machine using <code>tira vm-create</code>. The name should end with *-master*.
-  2. Connect to the TIRA host container: `docker exec -ti $(docker ps|grep 'tira-io/tira-host'|awk '{print $1}') bash`
-  3. Give the virtual machine access to all test and truth directories:
-     <code>VBoxManage sharedfolder add **virtualMachineId** --name **typeDirectory** --hostpath /mnt/nfs/tira/data/datasets/**typeDirectory**/ --readonly --automount</code>
-     Where you need to run it three times with **typeDirectory** being test-datasets, test-datasets-truth, and training-datasets-truth, respectively.
-  4. Create a file <code>tira/model/tasks/**taskId**.prototext</code>
+### Add a task via file database
+
+  1. Create a file <code>tira/model/tasks/**taskId**.prototext</code>
       - Copy it from another task
       - Change the **taskId**
       - Change the **virtualMachineId** to the name you used in 1.
       - Add **trainingDataset**s and **testDataset**s, if they already exist
       - Give it a **taskName** and **taskDescription** to display on the web page, and a **web** link to use as the task page
       - Change the **hostId** the the ID of the Organizer of the task
-  5. Give yourself permission to the VM's group on tira.io (if you followed [the instructions](#get-a-reviewer-account))
-  6. [Add an evaluation script](#add-an-evaluation-script)
+  3. [Add an evaluation script](#add-an-evaluation-script)
   7. Got to https://tira.io/tira-admin and
       - -> System Actions -> Reload Datasets Data
       - -> System Actions -> Reload VM Data
 
 
-### Add an evaluation script
+### Add an evaluation script via file database
   1. SSH on to the master machine (see there) and install the evaluation script (if you need to write one, best start by copying from a current PAN)
   2. Add an <code>evaluators</code> block to <code>tira/model/virtual-machines/**virtualMachineId**.prototext</code> (copy from some other master)
       - **evaluatorId** has to match the one used when you added the dataset (see there)
