@@ -81,7 +81,7 @@ Alternatively, edit the file database and reindex the files via the admin panel.
      <code>VBoxManage sharedfolder add **virtualMachineId** --name **typeDirectory** --hostpath /mnt/ceph/tira/data/datasets/**typeDirectory**/ --readonly --automount</code>
      Where you need to run it three times with **typeDirectory** being test-datasets, test-datasets-truth, and training-datasets-truth, respectively.
 
-### Add a dataset via file database
+### Add a dataset via file database (deprecated)
 
   1. Put the instances data into <code>tira/data/datasets/**type**-datasets/**taskId**/**datasetId**</code> and the ground-truth into <code>tira/data/datasets/**type**-datasets-truth/**taskId**/**datasetId**</code>, where
       - **type** is *training* when you want participants to see it and *test* otherwise
@@ -98,7 +98,7 @@ Alternatively, edit the file database and reindex the files via the admin panel.
       - -> System Actions -> Reload VM Data
 
 
-### Add a task via file database
+### Add a task via file database (deprecated)
 
   1. Create a file <code>tira/model/tasks/**taskId**.prototext</code>
       - Copy it from another task
@@ -113,7 +113,7 @@ Alternatively, edit the file database and reindex the files via the admin panel.
       - -> System Actions -> Reload VM Data
 
 
-### Add an evaluation script via file database
+### Add an evaluation script via file database (deprecated)
   1. SSH on to the master machine (see there) and install the evaluation script (if you need to write one, best start by copying from a current PAN)
   2. Add an <code>evaluators</code> block to <code>tira/model/virtual-machines/**virtualMachineId**.prototext</code> (copy from some other master)
       - **evaluatorId** has to match the one used when you added the dataset (see there)
