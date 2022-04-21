@@ -5,7 +5,7 @@ To setup TIRA for development follow these steps:
 2. Mount the tira toy model (at tira/tira-model/src/) to /mnt/ceph/tira/.
    ```bash
     tira~$ sudo mkdir -p /mnt/ceph/tira
-    tira~$ sudo mount --bind tira-model/src /mnt/ceph/tira/
+    tira~$ sudo mount --bind <tira-home>/model/src /mnt/ceph/tira/
    ```
    NOTE: The toy model is only a reduced version of the full TIRA model. If in the future, the toy model does not suffice for your advanced development projects, you should mount the real model to /mnt/ceph/tira/ instead.
 
@@ -17,7 +17,7 @@ NOTE: These instructions describe two options for deploying the application modu
 
 ## 3. Deploy the Host Module
    ```bash
-    host~$ make build-tira-docker
+    host\~$ make run-tira-docker-dev
    ```
 
 NOTE: Developing the host module is done either within this locally run docker container or on a specific remote machine in the cluster (in the webis cluster it is beatweb111, but check with other developers to confirm). The latter option is only used for anything that has to do with the VMs (mostly: making changes to the scripts in host/src/tira_scripts). The first option is used for developing everything else in the host module.
