@@ -7,7 +7,7 @@ To setup TIRA for development follow these steps:
     tira~$ sudo mkdir -p /mnt/ceph/tira
     tira~$ sudo mount --bind <tira-home>/model/src /mnt/ceph/tira/
    ```
-   NOTE: The toy model is only a reduced version of the full TIRA model. If in the future, the toy model does not suffice for your advanced development projects, you should mount the real model to /mnt/ceph/tira/ instead.
+   NOTE: The toy model is only a reduced version of the full TIRA model. If in the future, the toy model does not suffice for your advanced development projects, you should mount the real model to /mnt/ceph/tira/ instead, BUT: keep in mind, that any changes you make to the real model in development will be applied to the live TIRA.
 
 ## 2. Deploy the Application Module
 
