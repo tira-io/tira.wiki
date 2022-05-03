@@ -77,9 +77,10 @@ Alternatively, edit the file database and reindex the files via the admin panel.
   1. Create the virtual machine using <code>tira vm-create</code>. The name should end with *-master*.
   2. Connect to the TIRA host container: `docker exec -ti $(docker ps|grep 'tira-io/tira-host'|awk '{print $1}') bash`
   3. Give yourself permission to the VM's group on tira.io (if you followed [the instructions](#get-a-reviewer-account))
-  4. **For each dataset you add:** Give the virtual machine access to all test and truth directories
-     <code>VBoxManage sharedfolder add **virtualMachineId** --name **typeDirectory** --hostpath /mnt/ceph/tira/data/datasets/**typeDirectory**/ --readonly --automount</code>
-     Where you need to run it three times with **typeDirectory** being test-datasets, test-datasets-truth, and training-datasets-truth, respectively.
+  4. Give the master VM access to the test and truth directories.
+     <code>vboxmanage sharedfolder add **virtualMachineId** --name **typeDirectory** --hostpath **typeDirectoryPath** --readonly --automount</code>
+     This should be done for **training-datasets-truth, test-datasets, and test-datasets-truth**
+
 
 ### Add a dataset via file database (deprecated)
 
