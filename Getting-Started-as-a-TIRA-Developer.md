@@ -2,7 +2,7 @@ To setup TIRA for development follow these steps:
 
 ## 1. System
 1. Make sure you are on Ubuntu 20.04 LTS or keep in mind the following instructions might differ for your system.
-2. Mount the tira toy model (at tira/tira-model/src/) to /mnt/ceph/tira/.
+2. Mount the tira [toy model](https://github.com/tira-io/tira/tree/master/model/src) (at tira/model/src/) to /mnt/ceph/tira/.
    ```bash
     tira~$ sudo mkdir -p /mnt/ceph/tira
     tira~$ sudo mount --bind <tira-home>/model/src /mnt/ceph/tira/
