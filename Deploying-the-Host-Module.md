@@ -9,7 +9,7 @@
     - [Docker](https://docs.docker.com/get-docker/)
     - VirtualBox 6.1.16 with extension pack (see [Dockerfile](https://github.com/tira-io/tira/blob/master/tira-host/build/Dockerfile) line 13ff)
 
-1. Copy or link a tira model (i.e. the [toy model](https://github.com/tira-io/tira/tree/master/model/src) at tira/tira-model/src/) to /mnt/ceph/tira/.
+1. Copy or link a tira model (i.e. the [toy model](https://github.com/tira-io/tira/tree/master/model/src) at tira/model/src/) to /mnt/ceph/tira/.
 
 ```bash
 tira-host~$ sudo mkdir -p /mnt/ceph/tira
