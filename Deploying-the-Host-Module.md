@@ -16,10 +16,10 @@ host~$ sudo mkdir -p /mnt/ceph/tira
 host~$ sudo mount --bind <tira-home>/model/src /mnt/ceph/tira/
 ```
 
-2. (Compile and) Copy the TIRA Protocol files:
+2. Optional: (Compile and) Copy the TIRA Protocol files:
 
 ```bash
-protocol/~$ make build  # optional
+protocol/~$ make build
 tira/~$ mkdir -p host/src/tira_host/proto
 tira/~$ cp -r  protocol/build/python/* host/src/tira_host/proto
 ```
