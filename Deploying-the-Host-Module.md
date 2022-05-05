@@ -12,27 +12,27 @@
 1. Copy or link a tira model (i.e. the [toy model](https://github.com/tira-io/tira/tree/master/model/src) at tira/model/src/) to /mnt/ceph/tira/.
 
 ```bash
-tira-host~$ sudo mkdir -p /mnt/ceph/tira
-tira-host~$ sudo mount --bind <tira-home>/tira-model/src /mnt/ceph/tira/
+host~$ sudo mkdir -p /mnt/ceph/tira
+host~$ sudo mount --bind <tira-home>/model/src /mnt/ceph/tira/
 ```
 
 2. (Compile and) Copy the TIRA Protocol files:
 
 ```bash
-tira-protocol/~$ make build  # optional
-tira/~$ mkdir -p tira-host/src/tira_host/proto
-tira/~$ cp -r  tira-protocol/build/python/* tira-host/src/tira_host/proto
+protocol/~$ make build  # optional
+tira/~$ mkdir -p host/src/tira_host/proto
+tira/~$ cp -r  protocol/build/python/* host/src/tira_host/proto
 ```
 
-2. (optional) If you run the host with a separate user, give that user permissions on the model, i.e.:
+2. Give the tira user (id 1010) permissions on the model, i.e.:
 
 ```bash
-$ sudo chown -R tira:tira /mnt/ceph/tira
+$ sudo chown -R 1010:1010 /mnt/ceph/tira
 ```
 
 3. Run the container
 
 ```bash
-tira-host\~$ make run-tira-docker-dev
+host\~$ make run-tira-docker-dev
 ```
 
