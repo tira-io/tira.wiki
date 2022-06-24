@@ -76,3 +76,28 @@ Frequently used development commands are:
 ## Troubleshooting
 
 If there are problems with the precompiled protobuf parser, you can recompile them from the `tira/protocol` repository and copy them to `tira/application/src/tira/proto`. 
+
+### Setup on MacOS (Monterey/M1)
+
+Note: this is experimental. I list the steps that worked for me. 
+
+0. Install required software 
+   ```bash
+   ~$ brew install python@3.10 pipenv pyvenv mariadb uwsgi
+   ```
+1. Go to tira/application/config/tira-application-config.dev.yml and change `tira_root` to the model you want to use. 
+2. Build the venv and install requirements. I did this manually here to avoid the chaos with macs aliases, but in theory, you can probably use make setup 
+   ```bash
+   ~$ cd tira/application
+   ~$ python3.10 -m venv venv
+   ~$ source venv/bin/activat
+   ~$ pip install -r requirements.txt
+   ```
+
+3. Run the makefile at least once. This copies the config and runs manage.py index_model once. 
+   ```bash
+   ~$ cd tira/application
+   ~$ make setup
+   ```
+
+Final Notes: I had some problems with the uwsgi installation, but the guile above should work. I have not tested every feature yet. 
