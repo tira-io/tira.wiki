@@ -35,6 +35,30 @@ You need to run two docker containers for a tira-application: `registry.webis.de
 		 registry.webis.de/code-lib/public-images/tira-application-grpc:latest
    ```  
 
+### Use TIRA with Discourse via Disraptor (optional)
+If you set up Discourse with [Disraptor](https://www.disraptor.org) this will be useful information on how to make TIRA work with it.
+
+1. Since TIRA has a legacy and a Disraptor `deployment` mode first change that to `disraptor` in the development config file `application/config/tira-application-config.dev.yml`.
+2. When you set up Disraptor you set a `Disraptor App Secret Key` that allows Disraptor to communicate with your web application. Since TIRA has to evaluate that this secret is correct we have to supply it to it.
+TIRA expects that secret in an environment variable called `DISRAPTOR_APP_SECRET_KEY`, so before starting your development TIRA environment with `make run-develop` or `make run-git-develop` always remember to `export DISRAPTOR_APP_SECRET_KEY=<your-secret-key>`.
+3. Lastly, of course, Disraptor has to be supplied with the routes for TIRA at `Settings > Plugins > Disraptor`. Since routes may change in the future and depending on what you want to test you maybe do no need the full set of routes arranged it is recommended to take a look at `application/src/tira/urls.py`. 
+Here is an example of what can be used to have access to most of the __current__ TIRA:
+
+| From                   | To                                          | Method |
+|------------------------|---------------------------------------------|--------|
+| /public/tira/*wildcard | http://127.0.0.1:8080/public/tira/*wildcard | GET    |
+| /task/*wildcard        | http://127.0.0.1:8080/task/*wildcard        | GET    |
+| /task/*wildcard        | http://127.0.0.1:8080/task/*wildcard        | POST   |
+| /api/*wildcard         | http://127.0.0.1:8080/api/*wildcard         | GET    |
+| /tira-admin            | http://127.0.0.1:8080/tira-admin            | GET    |
+| /tira-admin/*wildcard  | http://127.0.0.1:8080/tira-admin/*wildcard  | GET    |
+| /tira-admin/*wildcard  | http://127.0.0.1:8080/tira-admin/*wildcard  | POST   |
+| /static/*wildcard      | http://127.0.0.1:8080/static/*wildcard      | GET    |
+| /grpc/*wildcard        | http://127.0.0.1:8080/grpc/*wildcard        | GET    |
+| /grpc/*wildcard        | http://127.0.0.1:8080/grpc/*wildcard        | POST   |
+| /tasks                 | http://127.0.0.1:8080/                      | GET    |
+| /tira/static/*wildcard | http://127.0.0.1:8080/tira/static/*wildcard | GET    |
+
 ## Build and Deploy
 
 ### Run the tests
