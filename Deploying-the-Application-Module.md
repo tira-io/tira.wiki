@@ -59,6 +59,10 @@ Here is an example of what can be used to have access to most of the __current__
 | /tasks                 | http://127.0.0.1:8080/                      | GET    |
 | /tira/static/*wildcard | http://127.0.0.1:8080/tira/static/*wildcard | GET    |
 
+__NOTE__: Let's say route A gets added here first and then route B. Rails will evaluate them from latest to earliest. So when checking for a destination Rails will first look if route B matches before it checks route A and so on. This can lead to states where you might see unexpected behavior if your routes (namely these with wildcards) have interseting "To"-pools.
+
+__NOTE__: Sometimes Rails does not instantly take in new routes so when adding new routes you might want to restart the Rails server.
+
 ## Build and Deploy
 
 ### Run the tests
