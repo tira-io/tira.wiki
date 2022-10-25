@@ -2,26 +2,25 @@
  - Create an account at [https://www.tira.io/](https://www.tira.io/) and ask an admin to add you to the [tira_reviewer](https://www.tira.io/g/tira_reviewer) group.
 
 
-## Create a virtual machine (for a user)
-  0. Login to the betaweb machine on which you want to create the virtual machine and make the tira user the active one.
-      - Attention, only use already migrated betaweb hosts. The list of migrated hosts is currently maintained in [this issue](https://github.com/tira-io/tira/issues/124).
-      - Become the tira user: `sudo su tira`
-      - Hosts should have at most 4 VMs: Check this with `tira vm-list | grep THIS-BETAWEB-MACHINE`
-      - Check if there is a docker tira-host running on this betaweb machine by using `docker ps -a` (if no host is running choose another betaweb machine from the list, and change this ones status to "ready for migration")
-  1. Run <code>tira vm-create **ovaName** **userId**</code>
-      - **ovaName** must be chosen from the list of available images. The current default should be `tira-ubuntu-20-04-server-64bit.ova`. you can look up alternatives with `tira vm-create -l`.
-      - **userId** is the internal name of the VM. This must be unique. 
-  2. Reload the website data and create the discourse invite link:
-     - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Reload VM Data
-     - Go to the [TIRA admin page](https://www.tira.io/tira-admin) -> System Actions -> Create Discourse Group
-         - The invite link should be displayed to you. Send this to the user. If the user already has an account, add him to the group tira_vm-username. 
-  3. Final "smoke test"
-     - double check that you can start and stop the VM in the frontend by accessing https://www.tira.io/task/TASK_ID/user/VM_ID
-     - and that you can login via SSH
+## Create a Docker Image for your Evaluator
 
- - Note: Windows 7 has a maximum user account name length of 20 characters. The Windows .ova is deprecated.
- - Note: All machines have the TIRA data and model mounted at `/mnt/ceph/tira`
- - Note: Only create new VMs on migrated `dockerized_tira_hosts` ([See here](https://github.com/tira-io/tira/issues/124)).
+An evaluator is a software that gets a system's run and the truth data as input to create the run's evaluation. Evaluators get three variables as input in TIRA: (1) the $inputDataset variable contains the ground-truth data, (2) the $inputRun variable contains the to-be-evaluated run, and (3) the outputDir variable points to the directory at which the evaluator should create the evaluation.prototext file containing the evaluation results. Evaluators should produce helpful guidance for runs that are not valid (e.g., clarify the inconsistency with a message printed to stdout instead of failing with an exception). Users can see the output (stdout and stderr) and the evaluation results of unblinded evaluations (in case it is a test dataset an admin manually unblinds the evaluation after ensuring it does not leak confidential data) or all training/validation evaluations (i.e., evaluations that use a training or validation dataset as input).
+
+Your evaluator must be compiled as a docker image and uploaded to Docker Hub so that TIRA can load your image. Here are some recent evaluators that you can use as blueprint for your own evaluator:
+
+- The [clickbait-spoiling-eval.py](https://github.com/pan-webis-de/pan-code/blob/master/semeval23/clickbait-spoiling-eval.py) script used in the Clickbait Spoiling task at SemEval 23 together with [instructions on how to build the docker image](https://github.com/pan-webis-de/pan-code/tree/master/semeval23#development) and the [command to add in TIRA](https://github.com/pan-webis-de/pan-code/tree/master/semeval23#integration-in-tira).
+- ir_measures
+
+## Add a new Task and new Datasets to TIRA
+
+We assume that you have [a reviewer login to tira](#get-a-reviewer-account), the dataset, and the [evaluator](#create-a-docker-image-for-your-evaluator) for your task ready.
+
+- Visit the overview of all tasks at [https://www.tira.io/](https://www.tira.io/)
+- Click on "Add Task" and fill out the corresponding form (use the Master VM Id that you received during registration, e.g., `princess-knight` was a baseline in Touché)
+- Click on your newly created task
+- Click on "Add a new Dataset" and fill out the corresponding form
+- Navigate to the Evaluator section of your new dataset. Click on "Git CI" to use the CI backend and specify the Docker image of the evaluator and the [evaluation command](#create-a-docker-image-for-your-evaluator).
+
 
 ### Modifying virtual machines
   - Login to the machine where the VM exists (ssh tira@betawebXYZ)
