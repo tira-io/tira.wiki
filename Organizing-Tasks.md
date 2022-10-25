@@ -29,6 +29,15 @@ We assume that you have [a reviewer login to tira](#get-a-reviewer-account), the
 - Click on "Add a new Dataset" and fill out the corresponding form
 - Navigate to the Evaluator section of your new dataset. Click on "Git CI" to use the CI backend and specify the Docker image of the evaluator and the [evaluation command](#create-a-docker-image-for-your-evaluator).
 
+## Provide Public Baselines to Simplify Participation
+
+In the best case, you provide the code, a published docker image, and instructions on how to compile the code into a docker image to simplify participation in your shared tasks.
+
+We have some examples on baselines that you can adopt for your shared task, e.g.:
+
+- The [clickbait spoiling baselines](https://github.com/pan-webis-de/pan-code/tree/master/semeval23/baselines)
+- The baselines for Touché
+
 
 ### Modifying virtual machines
   - Login to the machine where the VM exists (ssh tira@betawebXYZ)
