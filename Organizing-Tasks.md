@@ -8,9 +8,9 @@ An evaluator is a software that gets a system's run and the truth data as input 
 
 Evaluators get three variables as input in TIRA:
 
-1. the $inputDataset variable contains the ground-truth data,
-2. the $inputRun variable contains the to-be-evaluated run, and
-3. the outputDir variable points to the directory at which the evaluator should create the evaluation.prototext file containing the evaluation results.
+1. the `$inputDataset` variable contains the ground-truth data,
+2. the `$inputRun` variable contains the to-be-evaluated run, and
+3. the `$outputDir` variable points to the directory at which the evaluator should create the `evaluation.prototext` file containing the evaluation results.
 
 Evaluators should produce helpful guidance for runs that are not valid (e.g., clarify the inconsistency with a message printed to stdout instead of failing with an exception). Users can see the output (stdout and stderr) and the evaluation results of unblinded evaluations (in case it is a test dataset an admin manually unblinds the evaluation after ensuring it does not leak confidential data) or all training/validation evaluations (i.e., evaluations that use a training or validation dataset as input).
 
