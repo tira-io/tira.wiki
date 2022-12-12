@@ -1,7 +1,7 @@
 ## Get a reviewer account
  - Create an account at [https://www.tira.io/](https://www.tira.io/) and ask an admin to add you to the [tira_reviewer](https://www.tira.io/g/tira_reviewer) group.
 
-## Create your Organization
+## Create/Edit your Organization
 
 - Click on "Edit Organization" to add / edit your organization.
 - In the "Edit Organization" modal, you can specify the credentials for your git integration that is used as backend in your tasks
