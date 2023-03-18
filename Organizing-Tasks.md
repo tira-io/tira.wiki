@@ -21,7 +21,7 @@ Evaluators should produce helpful guidance for runs that are not valid (e.g., cl
 Your evaluator must be compiled as a docker image and uploaded to Docker Hub so that TIRA can load your image. Here are some recent evaluators that you can use as blueprint for your own evaluator:
 
 - The [clickbait-spoiling-eval.py](https://github.com/pan-webis-de/pan-code/blob/master/semeval23/clickbait-spoiling-eval.py) script used in the Clickbait Spoiling task at SemEval 23 together with [instructions on how to build the docker image](https://github.com/pan-webis-de/pan-code/tree/master/semeval23#development) and the [command to add in TIRA](https://github.com/pan-webis-de/pan-code/tree/master/semeval23#integration-in-tira).
-- ir_measures
+- [ir_measures](https://github.com/tira-io/ir-experiment-platform/tree/main/ir-measures) for the evaluation of IR experiments.
 
 ## Add a new Task and new Datasets to TIRA
 
