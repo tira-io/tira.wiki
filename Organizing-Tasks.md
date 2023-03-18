@@ -21,6 +21,7 @@ Evaluators should produce helpful guidance for runs that are not valid (e.g., cl
 Your evaluator must be compiled as a docker image and uploaded to Docker Hub so that TIRA can load your image. Here are some recent evaluators that you can use as blueprint for your own evaluator:
 
 - The [clickbait-spoiling-eval.py](https://github.com/pan-webis-de/pan-code/blob/master/semeval23/clickbait-spoiling-eval.py) script used in the Clickbait Spoiling task at SemEval 23 together with [instructions on how to build the docker image](https://github.com/pan-webis-de/pan-code/tree/master/semeval23#development) and the [command to add in TIRA](https://github.com/pan-webis-de/pan-code/tree/master/semeval23#integration-in-tira).
+- The [ValueEval 2023 evaluator](https://github.com/touche-webis-de/touche-code/tree/main/semeval23/human-value-detection/evaluator) used in SemEval-2023.
 - [ir_measures](https://github.com/tira-io/ir-experiment-platform/tree/main/ir-measures) for the evaluation of IR experiments.
 
 ## Add a new Task and new Datasets to TIRA
@@ -39,8 +40,9 @@ In the best case, you provide the code, a published docker image, and instructio
 
 We have some examples on baselines that you can adopt for your shared task, e.g.:
 
-- The [clickbait spoiling baselines](https://github.com/pan-webis-de/pan-code/tree/master/semeval23/baselines)
-- The baselines for Touché
+- The [clickbait spoiling baselines from SemEval-2023](https://github.com/pan-webis-de/pan-code/tree/master/semeval23/baselines)
+- The [ValueEval baseline from SemEval-2023](https://github.com/touche-webis-de/touche-code/tree/main/semeval23/human-value-detection/1-baseline)
+- The baselines for [Touché-2023 at CLEF](https://github.com/touche-webis-de/touche-code/tree/main/clef23/evidence-retrieval-for-causal-questions/baseline-pyterrier)
 
 
 ### Modifying virtual machines
