@@ -48,6 +48,11 @@ We have some examples on baselines that you can adopt for your shared task, e.g.
 
 To simplify testing software submissions locally before they are uploaded to TIRA, we provide a `tira-run` command that participants can use to test their image locally. The `tira-run` commands executes a software as it would be executed in TIRA.
 
+You can find some examples of shared tasks that use `tira-run` in their baselines to simplify participation here:
+
+- [https://github.com/touche-webis-de/touche-code/tree/main/clef23/evidence-retrieval-for-causal-questions/baseline-pyterrier](https://github.com/touche-webis-de/touche-code/tree/main/clef23/evidence-retrieval-for-causal-questions/baseline-pyterrier)
+- [https://github.com/touche-webis-de/touche-code/tree/main/clef23/multilingual-stance-classification](https://github.com/touche-webis-de/touche-code/tree/main/clef23/multilingual-stance-classification)
+
 We recommend that you have for all of your baselines an `tira-run` example so that you can point participants to this example if their software submission fails in TIRA. For this, you need:
 
 - The baseline should be publicly available, e.g., at Dockerhub
