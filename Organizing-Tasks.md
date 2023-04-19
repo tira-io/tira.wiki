@@ -46,6 +46,29 @@ We have some examples on baselines that you can adopt for your shared task, e.g.
 - The [ValueEval baseline from SemEval-2023](https://github.com/touche-webis-de/touche-code/tree/main/semeval23/human-value-detection/1-baseline)
 - The baselines for [Touché-2023 at CLEF](https://github.com/touche-webis-de/touche-code/tree/main/clef23/evidence-retrieval-for-causal-questions/baseline-pyterrier)
 
+To simplify testing software submissions locally before they are uploaded to TIRA, we provide a `tira-run` command that participants can use to test their image locally. The `tira-run` commands executes a software as it would be executed in TIRA.
+
+We recommend that you have for all of your baselines an `tira-run` example so that you can point participants to this example if their software submission fails in TIRA. For this, you need:
+
+- The baseline should be publicly available, e.g., at Dockerhub
+- You need a small sample of the data (can be artificial, but must have the same structure/format as the test data)
+
+Assuming that you have published the baseline for your task at dockerhub under the name `<DOCKER_IMAGE_BASELINE>` and that the baseline is executed via the command `<BASELINE_SOFTWARE_COMMAND>` inside the container and that you have a directory `tira-sample-input` with the sample data in the git repository of your baseline, you can add the following documentation (replace the placeholders with the correct values) to your README:
+
+```
+You can test docker images that you would submit to TIRA locally via `tira-run`. 
+The `tira-run` commands executes a software as it would be executed in TIRA (i.e., with sandboxing using the same command pattern).
+
+We recommend that you test your software locally on the sample dataset `tira-sample-input` before uploading it to TIRA to ensure that your software works correctly (this also simplifies debugging as everything is under your control and runs on your machine).
+
+Please install `tira-run` via `pip3 install tira`.
+
+After `tira-run` is installed, you can execute the baseline on the sample dataset `tira-sample-input` via this command:
+`tira-run --input-directory ${PWD}/tira-sample-input --image <DOCKER_IMAGE_BASELINE> --command <BASELINE_SOFTWARE_COMMAND>`
+
+This command should create the following output in `tira-output`: <TODO_ADD_EXAMPLE_OUTPUT>
+
+```
 
 ### Modifying virtual machines
   - Login to the machine where the VM exists (ssh tira@betawebXYZ)
