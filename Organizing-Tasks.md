@@ -45,6 +45,7 @@ We have some examples on baselines that you can adopt for your shared task, e.g.
 - The [clickbait spoiling baselines from SemEval-2023](https://github.com/pan-webis-de/pan-code/tree/master/semeval23/baselines)
 - The [ValueEval baseline from SemEval-2023](https://github.com/touche-webis-de/touche-code/tree/main/semeval23/human-value-detection/1-baseline)
 - The baselines for [Touché-2023 at CLEF](https://github.com/touche-webis-de/touche-code/tree/main/clef23/evidence-retrieval-for-causal-questions/baseline-pyterrier)
+- The baseline for [PAN-2023 at CLEF](https://github.com/pan-webis-de/pan-code/tree/master/clef23/trigger-detection/baselines)
 
 To simplify testing software submissions locally before they are uploaded to TIRA, we provide a `tira-run` command that participants can use to test their image locally. The `tira-run` commands executes a software as it would be executed in TIRA.
 
