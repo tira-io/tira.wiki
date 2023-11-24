@@ -30,19 +30,3 @@
 - As a participant in a shared task, I want to contact the organizers to discuss problems and special needs (e.g., more/different resources like a virtual machine, more time, etc.), so that I get help fast.
 
 - As an organizer of a shared task, I want to make private conversations with participants publicly available if the participants agree, so that other participants with similar questions have access to all the information.
-
-
-# How to develop/debug Locally
-
-# How to develop/debug Remotely
-
-# How to test the Remote/Local Deployment
-
-Manual test routine for a deployment:
-1. create user 
-2. create and start vm
-3. check connection(ssh/rdp)
-4. check (un)sandboxing and running a software
-5. check if datasets available in sandboxed mode
-6. test if the internet is down after sandboxing
-7. test if output is generated and is correct
